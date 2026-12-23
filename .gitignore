@@ -1,0 +1,22 @@
+# KiCad local state
+*.kicad_prl
+fp-info-cache
+~*.lck
+*.lck
+
+# Backups and autosave
+*-backups/
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.kicad_pro-bak
+*.bak
+_autosave-*
+*~
+
+# Autorouter exchange files
+*.dsn
+*.ses
+
+# System files
+.DS_Store
+Thumbs.db

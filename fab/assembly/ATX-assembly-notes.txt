@@ -1,0 +1,98 @@
+ATX 24-PIN INLINE POWER MONITORING BOARD - ASSEMBLY NOTES
+=========================================================
+
+Board        ATX 24-Pin Inline Power Monitoring Board, revision 1.0
+Data issue   1, 2026-12-22
+Project      https://github.com/KazmirFahrier/ATX-24-Pin-Inline-Power-Monitoring-Board  (MIT)
+
+
+1. FILES
+
+  ATX-bom.csv               bill of materials: 35 lines, 77 parts to fit.
+                            Columns:
+                Reference, Qty, Value, Footprint, Manufacturer, MPN, Description.
+                            Every line has a manufacturer part number.
+  ATX-top-pos.csv           placement, top side: 80 rows
+  ATX-bottom-pos.csv        placement, bottom side: 0 rows
+  ATX-assembly-drawing.pdf  reference designators and these notes
+  ATX-F_Paste.gtp           solder paste, top
+  ATX-B_Paste.gbp           solder paste, bottom (empty)
+  ATX-Edge_Cuts.gm1         board outline
+  ATX-assembly-notes.txt    this file
+
+  The fabrication archive (ATX-fabrication.zip) holds the bare-board data.
+
+
+2. PLACEMENT DATA
+
+  Columns: Ref, Val, Package, PosX, PosY, Rot, Side. Millimetres and degrees.
+  Origin: the bottom left corner of the board, the same as in the Gerber and drill files.
+  X runs to the right and Y upwards. Both files use the view from the top side.
+  Rotations are as KiCad reports them. Check the orientation of polarised parts against
+  the drawing and the legend.
+  The files list the 77 parts of the BOM and the 3 fiducials.
+
+
+3. WHAT IS FITTED
+
+  - Parts: 77 on the top, 0 on the bottom. All parts are on the top side.
+  - Fiducials: FID1 to FID3 on the top, 1.0 mm copper in a 2.0 mm solder mask opening.
+  - Not fitted: none. Every part in the BOM is to be fitted.
+  - No part: test points TP1 to TP8 and mounting holes H1 to H4.
+
+
+4. POLARITY AND ORIENTATION
+
+  - U1 to U8: pin 1 as marked on the legend.
+  - D1 (LED): cathode is pad 1, net LED_K.
+  - D2 (zener diode, SOD-123): cathode band at pad 1, net N12V_VDD.
+  - Q1 (TO-92): pin 1 emitter, pin 2 base, pin 3 collector. Flat side as on the legend. The
+    leads are formed to 2.54 mm pitch.
+  - Q2, Q3 (SOT-23): one orientation only.
+  - J1, J2: pin 1 has the square pad. The two headers have the same orientation.
+  - R23 and R24 are 1 mohm, R25 is 2 mohm, in the same package. Do not mix them up: a
+    wrong value gives a wrong current reading and no other sign.
+  - R23, R24, R25: the narrow terminals are sense terminals. They must be soldered as well
+    as the wide ones.
+
+
+5. THROUGH-HOLE PARTS
+
+  - J1, J2 (24-pin headers), J3, J4 (4-pin headers) and Q1. Solder them after reflow, by
+    hand, selective or wave.
+  - J1 and J2 have locating pegs. Press them down until they sit flat on the board before
+    soldering. The solder temperature in a wave process is 240 C at most for headers with
+    pegs (Molex PS-5556-001, section 4.5).
+  - Many pins of J1 and J2 join heavy copper on several layers. Preheat the board and check
+    for complete hole fill. These pins carry up to 6 A each.
+  - The shell tabs of J5 (USB-C) go through the board. Solder them from the bottom if the
+    paste does not fill the slots.
+
+
+6. MODULE U2 AND ITS ANTENNA
+
+  - U2 (ESP32-S3-WROOM-1-N8) is placed at the board edge. Its antenna end extends beyond
+    the edge by design. Do not glue anything to the antenna.
+  - Keep-out: no metal, label, adhesive, coating or fixture part on or around the antenna.
+  - The module has moisture sensitivity level 3. Solder it within 168 hours after the bag
+    is opened, or bake it. Reflow once only. Peak temperature 235 to 250 C.
+    (Module datasheet v1.8, section 12.)
+
+
+7. STENCIL AND CLEANING
+
+  The paste files give the apertures. The fiducials and test points have no paste.
+  Apertures are drawn 1:1 with the pads. The ground pad of U2 has nine windows of
+    0.9 x 0.9 mm (48 % of the pad). Stencil thickness 0.12 mm.
+
+
+8. CHECK BEFORE POWER
+
+  Resistance between these pins, with no cable connected:
+
+    J1 pin 1  to J2 pin 1     (+3.3 V, R23)     under 0.1 ohm
+    J1 pin 4  to J2 pin 4     (+5 V, R24)       under 0.1 ohm
+    J1 pin 10 to J2 pin 10    (+12 V, R25)      under 0.1 ohm
+    J1 pin 14 to J2 pin 14    (-12 V, R14)      about 0.2 ohm
+
+  There must be no short circuit between any of the rails, or from a rail to pin 3 (COM).

@@ -1,0 +1,138 @@
+ATX 24-PIN INLINE POWER MONITORING BOARD - FABRICATION NOTES
+============================================================
+
+Board        ATX 24-Pin Inline Power Monitoring Board, revision 1.0
+Data issue   1, 2026-12-22
+Project      https://github.com/KazmirFahrier/ATX-24-Pin-Inline-Power-Monitoring-Board  (MIT)
+
+This archive is complete for bare-board fabrication. Sections 1 to 4 say what to build.
+Sections 5 and 6 answer the questions this board usually raises, so that no query
+should be needed.
+
+
+1. REQUIREMENTS
+
+  Outline               105 x 60 mm, corner radius 2.0 mm, routed
+  Copper layers         4
+  Finished thickness    1.6 mm +/- 10 %
+  Base material         FR-4, Tg 150 C or higher
+  FINISHED COPPER       70 um (2 oz) ON ALL FOUR LAYERS, INNER LAYERS INCLUDED.
+                        The board carries up to 30 A per rail. Do not reduce it.
+  Smallest track / gap  0.25 mm / 0.20 mm
+  Smallest hole         0.3 mm, in a 0.85 mm pad
+  Vias                  through vias only, covered with solder mask, not filled
+  Surface finish        ENIG
+  Solder mask           green, both sides
+  Legend                white, both sides
+  Impedance             not controlled
+  Electrical test       100 %, netlist ATX.d356 supplied
+  Workmanship           IPC-A-600 class 2
+  Panel                 Deliver single boards. If you panelise, use tab routing: copper is
+                        0.40 mm or more from the board edge. No tabs on the
+                        edge under the antenna of U2, see section 6.
+
+
+2. FILES
+
+  Layer  File
+  1      ATX-F_Cu.gtl           copper, top: rails, signals, ground
+  2      ATX-In1_Cu.g1          copper: ground plane
+  3      ATX-In2_Cu.g2          copper: ground, +12 V in, +5 V out, signals
+  4      ATX-B_Cu.gbl           copper, bottom: rails, signals, ground
+         ATX-F_Mask.gts         solder mask openings, top
+         ATX-B_Mask.gbs         solder mask openings, bottom
+         ATX-F_Silkscreen.gto   legend, top
+         ATX-B_Silkscreen.gbo   legend, bottom
+         ATX-F_Paste.gtp        solder paste, top (for the stencil only)
+         ATX-B_Paste.gbp        solder paste, bottom - empty, nothing on this layer
+         ATX-Edge_Cuts.gm1      board outline; the centre of the line is the board edge
+         ATX-PTH.drl            plated holes and plated slots
+         ATX-NPTH.drl           non-plated holes
+         ATX-drill-report.txt   hole counts by size
+         ATX.d356               IPC-D-356 netlist
+         ATX-job.gbrjob         Gerber job file: layer list and stackup, machine readable
+         ATX-fab-drawing.pdf    these notes and the drill maps
+         ATX-fab-notes.txt      this file
+
+  Mind the extensions of the inner layers: .g1 is layer 2 and .g2 is layer 3.
+
+  Gerber files: RS-274X, millimetres, 4.6 format. Copper, legend and paste are positive;
+  the mask files show the openings. File attributes are written as comments (G04), so
+  the files contain no X2 commands.
+  Drill files: Excellon, millimetres, decimal point, absolute coordinates. Slots are G85
+  commands. Sizes are finished sizes.
+  All files share one origin, the bottom left corner of the board. X runs to the right and
+  Y upwards, so the board lies between X 0 and 105 and between Y 0 and 60.
+  The Gerber and drill files are the master. If the netlist, the job file or the drawing
+  disagrees with them, please ask.
+
+
+3. STACKUP
+
+  Layer 1   70 um copper   rails, signal, ground
+            prepreg, 0.20 mm
+  Layer 2   70 um copper   ground plane
+            core, 0.90 mm
+  Layer 3   70 um copper   rails, signal, ground
+            prepreg, 0.20 mm
+  Layer 4   70 um copper   rails, signal, ground
+
+  Your standard stackup for this thickness and copper weight may be used. The dielectrics
+  are free. Keep the copper weight and the finished thickness.
+
+
+4. HOLES
+
+  Plated, file ATX-PTH.drl:
+
+    0.30 mm      202   190 vias, pads of U2
+    0.50 mm       35   35 vias
+    0.60 mm        4   pads of J5 (slots, see below)
+    0.80 mm        3   pads of Q1
+    1.00 mm        8   pads of J3, J4
+    1.40 mm       48   pads of J1, J2
+
+  Non-plated, file ATX-NPTH.drl:
+
+    0.65 mm        2   pads of J5
+    3.00 mm        4   pads of J1, J2
+    3.20 mm        4   pads of H1 to H4
+
+  Slots, centre line from - to, in mm:
+
+    (77.23, 7.33) - (77.23, 6.23)    overall 1.70 x 0.60 mm
+    (77.23, 3.00) - (77.23, 2.20)    overall 1.40 x 0.60 mm
+    (85.87, 7.33) - (85.87, 6.23)    overall 1.70 x 0.60 mm
+    (85.87, 3.00) - (85.87, 2.20)    overall 1.40 x 0.60 mm
+
+  Copper is at least 0.22 mm from the wall of every non-plated hole.
+  The non-plated holes may be drilled after plating.
+  Your standard tolerances for holes and outline are accepted. There are no press-fit
+  holes.
+
+
+5. FEATURES AT THE LIMIT OF THE PROCESS
+
+  None is tighter than the usual limits for 2 oz copper. The smallest features are:
+  track 0.25 mm, gap 0.20 mm, plated ring 0.275 mm, mask web 0.20 mm (pads of U6 and J5).
+
+
+6. ANSWERS TO THE USUAL QUESTIONS
+
+  - Drill size of the 0.3 mm via holes: your choice, up to 0.05 mm larger.
+  - Unused inner-layer pads of vias may be removed. Do not remove inner-layer pads of the
+    connector pins of J1 and J2 (1.40 mm holes): they carry current.
+  - The connector pins and the planes are joined by wide spokes or solid copper, as drawn.
+    Do not add or narrow thermal reliefs.
+  - Solder mask openings are drawn 1:1 with the pads.
+    You may resize them for your registration, as long as tracks next to pads stay covered.
+    Mask webs narrower than your minimum may be removed.
+  - Do not open the solder mask over vias.
+  - The antenna of the module U2 lies beyond the board edge. The edge below it must be
+    free of tabs and burrs, and no copper may be added there.
+  - The legend is already clipped at the solder mask openings.
+  - Do not add teardrops. Do not add copper thieving inside the board outline.
+  - Your date code, UL mark and logo may go on the bottom legend, clear of the pads, or
+    be left out. Nothing may be added in copper.
+  - There is no edge plating, castellated hole, gold finger, countersink, back-drilling
+    or peelable mask.
