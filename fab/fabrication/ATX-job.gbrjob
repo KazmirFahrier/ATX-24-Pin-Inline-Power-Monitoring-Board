@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.6"
     },
-    "CreationDate": "2026-12-22T21:57:41-05:00"
+    "CreationDate": "2026-12-22T22:35:06-05:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "ATX",
       "GUID": "4154582e-6b69-4636-9164-5f7063625858",
-      "Revision": "1.1"
+      "Revision": "1.2"
     },
     "Size": {
       "X": 105.1,

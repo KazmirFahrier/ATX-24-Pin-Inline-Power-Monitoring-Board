@@ -1,5 +1,5 @@
 (fp_lib_table
   (version 7)
-  (lib (name "ATX")(type "KiCad")(uri "${KIPRJMOD}/ATX.pretty")(options "")(descr "Footprints of this project: KiCad 10 library footprints with 0.15 mm legend lines, and three adapted ones"))
-  (lib (name "Connector_ATX")(type "KiCad")(uri "${KIPRJMOD}/Connector_ATX.pretty")(options "")(descr "Pin header footprints of this project, legend lines 0.15 mm"))
+  (lib (name "ATX")(type "KiCad")(uri "${KIPRJMOD}/ATX.pretty")(options "")(descr "KiCad 10 library footprints with 0.15 mm legend lines. Changed further: ESP32-S3 module at the board edge, SOT-563, USB-C receptacle, TO-92 with 1.0 mm holes, larger test-point rings, push button legend, marks for the assembly drawing"))
+  (lib (name "Connector_ATX")(type "KiCad")(uri "${KIPRJMOD}/Connector_ATX.pretty")(options "")(descr "KiCad 10 library footprints of the 24-pin and 4-pin headers with 0.15 mm legend lines, 1.1 mm holes in the 4-pin headers"))
 )

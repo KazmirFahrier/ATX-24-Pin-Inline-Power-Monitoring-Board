@@ -1,6 +1,6 @@
 # Design notes
 
-ATX 24-Pin Inline Power Monitoring Board, revision 1.1. All figures are calculated from the schematic and the datasheets in section 10. Nothing has been measured: no board has been built.
+ATX 24-Pin Inline Power Monitoring Board, revision 1.2. All figures are calculated from the schematic and the datasheets in section 10. Nothing has been measured: no board has been built.
 
 ## 1. Requirements
 
@@ -49,7 +49,9 @@ The operating range of -40 to +105 C includes 30 C terminal temperature rise at 
 
 The ATX12V Design Guide 2.2, section 4.5.1, names the housing 39-01-2240 with the terminal 44476-1112 and 18 AWG wire for the 24-pin connector.
 
-The design current is 6 A times the number of pins: +3.3 V 4 pins, 24 A; +5 V 5 pins, 30 A; +12 V 2 pins, 12 A; +5 VSB 1 pin, 6 A; COM 8 pins, 48 A. For -12 V the measuring range sets the limit at 1 A. The sum of the rail currents that return through this connector must stay under 48 A.
+The design current is 6 A times the number of pins: +3.3 V 4 pins, 24 A; +5 V 5 pins, 30 A; +12 V 2 pins, 12 A; +5 VSB 1 pin, 6 A; COM 8 pins, 48 A. For -12 V the measuring range sets the limit at 1 A. The rails add up to 72 A, but all of them return through the COM pins: the sum of the rail currents must not exceed 48 A. The design current of a rail is therefore a limit for that rail alone.
+
+Note 10 of Molex drawing SDA-5566-N\*2\*-\* says that the parts are not designed for current sharing. The ATX connector puts several pins in parallel for each rail; an even division is assumed here and not proven.
 
 ## 4. Shunts
 
@@ -166,7 +168,7 @@ Four layers with 70 um (2 oz) copper. Layer 2 is a ground plane, interrupted onl
 
 ### Loss and drop in the copper
 
-The filled areas of the final board file were solved as resistive sheets on a 0.2 mm grid, all four layers together with the plated holes and vias, with copper at 60 C (0.28 mohm per square), 6 A in every connector pin and 1 A on -12 V.
+The filled areas of the final board file were solved as resistive sheets on a 0.2 mm grid, all four layers together with the plated holes and vias, with copper at 60 C (0.28 mohm per square), 6 A in every connector pin and 1 A on -12 V. The rows for the rails are for one rail at a time; the row for COM is for the limit of 48 A in total.
 
 | Path | Current | Layers | Loss | Mean drop | Drop to the farthest pin |
 |---|---|---|---|---|---|
@@ -200,6 +202,8 @@ One formula for the whole table, IPC-2221: dT = (I / S)^(1/0.44), where S is the
 
 **Connector pins.** The pins of J1 and J2 have thermal reliefs so that they can be soldered: spokes of 1.5 mm in the rail areas and of 1.0 mm in the ground areas. Pin 9 has a solid connection on layer 4. Five ground pins of J2 (5, 7, 17, 18, 19) join the ground on layer 2 only.
 
+**Gaps inside one net.** On layers 2 and 4 pin 6 of J2 is joined with the two +5 V vias beside it. On layer 2 three small areas without copper, between +5 V vias and the ground pins 5 and 7 of J2, keep the ground copper from ending in points that almost touch.
+
 ### Voltage drop on +3.3 V
 
 Worst case at 24 A, with the maximum of 10 mohm that PS-5556-001 allows for a new contact pair:
@@ -211,29 +215,40 @@ Worst case at 24 A, with the maximum of 10 mohm that PS-5556-001 allows for a ne
 | Shunt R23 | 24 mV |
 | Supply side of the board | **185 mV** |
 
-- The tolerance of the +3.3 V rail is 5 %, 165 mV. The board alone can use all of it at 24 A, before the wires of the jumper cable and the drop on the COM side (again up to 120 mV in the contacts and 10 mV in the copper at 6 A per pin) are counted. Pin 13 does not correct this, see the README.
-- The drop is proportional to the current: 74 mV at 40 % of the design current (9.6 A).
+- The tolerance of the +3.3 V rail is 5 %, 165 mV. The board alone can use all of it at 24 A, before the wires of the jumper cable and the drop on the COM side are counted. Pin 13 does not correct this, see the README.
+- The COM side comes on top. Its drop follows the sum of all rail currents, not the current of +3.3 V: 120 mV in the contacts and 10 mV in the copper at 48 A, half of that at 24 A.
+- The drop is proportional to the current: 62 mV at one third of the design current (8 A).
 - On +5 V the same sum at 30 A is 120 + 21 + 30 = 171 mV of 250 mV. On +12 V at 12 A it is 120 + 11 + 24 = 155 mV of 600 mV.
 
 ### Heat
 
-| Source, every rail at its design current | Loss |
-|---|---|
-| Contacts of J1 and J2: 40 loaded contacts (20 in each connector), 6 A, 10 mohm at most | 14.4 W |
-| Shunts R23, R24, R25, R14 | 2.0 W |
-| Copper of the board | 1.7 W |
-| Electronics | about 0.5 W |
-| Sum | 18.6 W |
+The calculation takes the current of the COM pins from the sum of the rail currents, because all rails return through the same eight pins: I(COM pin) = (I(3.3 V) + I(5 V) + I(12 V) + I(5 VSB)) / 8. The current of -12 V flows the other way in the COM pins and is left out. Contacts have the maximum of 10 mohm that the specification allows, two loaded contacts for each pin (J1 and J2).
 
-The contact figure uses the maximum resistance of the specification. Real contacts are usually better, but this has not been measured. Part of this heat leaves through the wires.
+| | One third of the design currents | 40 % | Two thirds, the limit of the COM pins | +5 V, +12 V, +5 VSB at the design current, +3.3 V at 0 |
+|---|---|---|---|---|
+| +3.3 V / +5 V / +12 V / +5 VSB | 8 / 10 / 4 / 2 A | 9.6 / 12 / 4.8 / 2.4 A | 16 / 20 / 8 / 4 A | 0 / 30 / 12 / 6 A |
+| Sum, return through COM | 24 A | 28.8 A | 48 A | 48 A |
+| Current per rail pin / per COM pin | 2.0 / 3.0 A | 2.4 / 3.6 A | 4.0 / 6.0 A | 6.0 / 6.0 A |
+| Rail contacts, sum of 2 x I^2 x 10 mohm | 0.96 W | 1.38 W | 3.84 W | 5.76 W |
+| COM contacts, 16 x I^2 x 10 mohm | 1.44 W | 2.07 W | 5.76 W | 5.76 W |
+| Shunts R23, R24, R25 | 0.20 W | 0.28 W | 0.78 W | 1.19 W |
+| Copper of the board | 0.23 W | 0.34 W | 0.93 W | 1.16 W |
+| Electronics, estimate | 0.5 W | 0.5 W | 0.5 W | 0.5 W |
+| **Total** | **3.3 W** | **4.6 W** | **11.8 W** | **14.4 W** |
+| Mean rise of the board in still air | 26 to 38 C | 36 to 52 C | 94 to 134 C | 114 to 163 C |
+| Rise at the hottest connector pin in still air | 29 to 40 C | 40 to 56 C | 106 to 146 C | 127 to 176 C |
+
+The design currents of all rails at the same time (72 A, 9 A in each COM pin) are above the 6 A of a pin and are not allowed. At most two thirds of them can flow together.
+
+- **Mean rise:** the board has 126 cm2 of surface on its two sides. With 7 to 10 W per square metre and kelvin in still air it gives off 0.09 to 0.13 W per kelvin.
+- **Hottest pin:** the same losses put in where they arise, at the pins, shunts, regulator and module, on a 1 mm grid of the board with the heat spreading of four copper layers (90 % filled). All heat is taken to leave through the board, none through the wires.
 
 **Limit for the board temperature: 75 C at J1 and J2.** The operating range of the connector ends at 105 C and includes 30 C of terminal rise (section 3). The module U2 allows 85 C.
 
-The board has 126 cm2 of surface on its two sides. With 7 to 10 W per square metre and kelvin in still air it gives off 0.09 to 0.13 W per kelvin. Heat spread evenly over the board is assumed; the shunts and the narrow sections run hotter.
-
-- **Still air, all rails loaded together:** 40 % of the design currents (9.6 A on +3.3 V, 12 A on +5 V, 4.8 A on +12 V, 2.4 A on +5 VSB) gives 0.16 x 18.1 W + 0.5 W = 3.4 W and a mean rise of 27 to 39 C. The board stays below 75 C up to an ambient temperature of 35 C.
-- **Design currents:** 18.6 W is four to five times what the board gives off in still air at 40 C above ambient (3.5 to 5.0 W). The design currents need forced air, and the temperature at J1 and J2 has to be measured and kept at or below 75 C. The eight COM pins allow 48 A in any case, not the sum of all rails.
-- The losses of contacts, shunts and copper grow with the square of the current. One rail alone can run higher than 40 %.
+- **Still air: one third of the design currents on all rails together, up to 30 C ambient.** The hottest pin is then at 70 C at most by this calculation. At 40 % the same limit would allow 19 C ambient only.
+- **Above that: forced air,** up to 48 A in total. At two thirds of the design currents and 35 C ambient the air has to carry off 23 W per square metre and kelvin or more on both sides, two to three times what still air does. Measure the temperature at J1 and J2 and keep it at or below 75 C.
+- **Other mixtures of currents:** the losses of a pin grow with the square of its current. In still air keep each rail at or below its one-third value.
+- **Current sharing:** the calculation divides the current of a rail evenly over its pins. The Molex drawing says that the parts are not designed for current sharing. The ATX connector uses them in parallel all the same, and the pins of one rail share through their wires and contacts, so single pins can carry more than the average. This is one more reason to measure.
 - The TMP102 reads the temperature of the board near the +12 V shunt, not of the air and not at the connector pins.
 
 ## 10. Sources

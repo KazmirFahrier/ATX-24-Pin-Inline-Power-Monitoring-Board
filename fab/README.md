@@ -1,6 +1,6 @@
 # ATX 24-Pin Inline Power Monitoring Board: fabrication and assembly data
 
-Data issue 3, generated on 2026-12-22 with KiCad 10.0.6 from `ATX.kicad_pcb` and `ATX.kicad_sch` in this repository.
+Data issue 4, generated on 2026-12-22 with KiCad 10.0.6 from `ATX.kicad_pcb` and `ATX.kicad_sch` in this repository.
 
 Status: ready to fabricate, not yet built or tested.
 
@@ -18,6 +18,7 @@ On the order form, choose:
 | Material | FR-4, Tg 150 |
 | Copper | **2 oz outer, 2 oz inner**. The default is usually 1 oz outer and 0.5 oz inner: change both |
 | Smallest track and gap | 0.25 mm and 0.20 mm |
+| Hole tolerance, special | **+/-0.05 mm for the 48 plated holes of 1.40 mm and the 4 non-plated holes of 3.00 mm (J1, J2).** Ask the fabricator to confirm it. JLCPCB publishes +/-0.05 mm as its press-fit tolerance for holes of 0.55 to 2.0 mm on multilayer boards with ENIG, which covers the plated ones |
 | Smallest hole | 0.3 mm |
 | Via process | Tented |
 | Surface finish | ENIG |
@@ -82,13 +83,15 @@ The Gerber files are RS-274X in mm. Their attributes are written as comments, so
 
 ## Against a published capability table
 
-The limits are those JLCPCB publishes for multilayer boards with 2 oz copper ([capabilities page](https://jlcpcb.com/capabilities/pcb-capabilities), read on 2026-12-22). Limits without a copper weight on that page are marked (1). The figures of this board come from KiCad's rule checker, those for solder mask and legend from the Gerber files. The smallest gap was checked in two ways: with a clearance rule of 0.20 mm the checker finds nothing, and the board statistics of KiCad give 0.203 mm as the smallest clearance of a track.
+The limits are those JLCPCB publishes for multilayer boards with 2 oz copper ([capabilities page](https://jlcpcb.com/capabilities/pcb-capabilities), read on 2026-12-22). Limits without a copper weight on that page are marked (1). The figures of this board come from KiCad's rule checker, those for solder mask and legend from the Gerber files. The smallest gap between different nets was checked in two ways: with a clearance rule of 0.20 mm the checker finds nothing, and the board statistics of KiCad give 0.203 mm as the smallest clearance of a track. KiCad does not check gaps inside one net. Those were searched on the Gerber files with exact geometry, without regard to nets.
 
 | Feature | Published limit | This board |
 |---|---|---|
 | Copper weight | 2 oz outer, 2 oz inner available | 2 oz on all layers |
-| Track and gap, 2 oz | 0.15 mm | 0.25 mm track, 0.20 mm gap |
+| Track and gap, 2 oz | 0.15 mm | 0.25 mm track, 0.20 mm gap between different nets |
+| Smallest gap of any kind, also inside one net | 0.15 mm | 0.200 mm on layers 1, 2 and 3, 0.211 mm on layer 4 |
 | Annular ring of plated holes, 2 oz | 0.254 mm | 0.275 mm |
+| Hole size tolerance (1) | +0.13/-0.08 mm for plated holes; +/-0.05 mm for press-fit holes, 0.55 to 2.0 mm | +/-0.05 mm for the 48 pin holes and the 4 peg holes of J1 and J2 (Molex drawing SDA-5566-N\*2\*-\*): **special, to be confirmed.** Standard for all others |
 | Via hole (1) | 0.15 mm | 0.30 mm |
 | Via hole to hole (1) | 0.2 mm | more than 0.60 mm |
 | Pad hole to hole (1) | 0.45 mm | 0.69 mm |
@@ -105,4 +108,4 @@ The limits are those JLCPCB publishes for multilayer boards with 2 oz copper ([c
 | Legend to solder mask opening (1) | 0.15 mm | 0.16 mm |
 | Legend (1) | lines 0.15 mm, text 1.0 mm high | lines 0.15 mm, text 1.0 mm high |
 
-No value of the board is beyond a limit of this table. Two are exactly on it: the solder mask web of 0.20 mm between the pads of U6 and J5, and the legend lines of 0.15 mm.
+One item is outside the standard column and has to be confirmed: the hole tolerance of J1 and J2. No other value of the board is beyond a limit of this table. Two are exactly on it: the solder mask web of 0.20 mm between the pads of U6 and J5, and the legend lines of 0.15 mm.

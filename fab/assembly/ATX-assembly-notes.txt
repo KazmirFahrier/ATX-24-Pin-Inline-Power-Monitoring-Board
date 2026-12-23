@@ -1,8 +1,8 @@
 ATX 24-PIN INLINE POWER MONITORING BOARD - ASSEMBLY NOTES
 =========================================================
 
-Board        ATX 24-Pin Inline Power Monitoring Board, revision 1.1
-Data issue   3, 2026-12-22
+Board        ATX 24-Pin Inline Power Monitoring Board, revision 1.2
+Data issue   4, 2026-12-22
 Project      https://github.com/KazmirFahrier/ATX-24-Pin-Inline-Power-Monitoring-Board  (MIT)
 
 

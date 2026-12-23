@@ -20,7 +20,7 @@ This repository holds the complete KiCad 10 project (schematic and board) and th
 
 ## Limit of the board
 
-**The design current is 6 A per connector pin. That is 12 A on +12 V, 24 A on +3.3 V and 30 A on +5 V.** The connector sets this limit: Molex product specification PS-5556-001 rev. E1, table 3, gives 6 A per circuit for 12 to 24 circuits with brass terminals and 16 or 18 AWG wire, for a terminal temperature rise of 30 C. With phosphor bronze terminals the same table gives 5 A.
+**The design current is 6 A per connector pin. That is 12 A on +12 V, 24 A on +3.3 V and 30 A on +5 V for one rail, and 48 A for all rails together, because the eight COM pins carry the return of all of them.** The connector sets this limit: Molex product specification PS-5556-001 rev. E1, table 3, gives 6 A per circuit for 12 to 24 circuits with brass terminals and 16 or 18 AWG wire, for a terminal temperature rise of 30 C. With phosphor bronze terminals the same table gives 5 A.
 
 | Rail | Pins of J1 and J2 | Design current | What a supply typically offers (1) |
 |---|---|---|---|
@@ -29,15 +29,16 @@ This repository holds the complete KiCad 10 project (schematic and board) and th
 | +12 V | 10, 11 | 12 A | 8 to 14 A on 12V1 |
 | -12 V | 14 | 1 A (measuring range) | 0.3 A |
 | +5 VSB | 9 | 6 A | 2.5 A, 3.5 A peak |
-| COM | 3, 5, 7, 15, 17, 18, 19, 24 | 48 A | return of all rails |
+| COM | 3, 5, 7, 15, 17, 18, 19, 24 | 48 A, limit for the sum of all rails | return of all rails |
 
 (1) ATX12V Power Supply Design Guide 2.2, tables 3 to 7.
 
-- The rails cannot all run at their design current together: the eight COM pins limit the sum of the return currents to 48 A.
+- **Sum of all rails: 48 A.** All rails return through the eight COM pins, 6 A in each. The design currents add up to 72 A, so at most two thirds of them can flow at the same time.
+- The current of a rail is taken to divide evenly over its pins. The Molex drawing states that the parts are not designed for current sharing, so single pins can carry more than the average.
 - Some supplies offer more than 12 A on +12 V. Do not draw more than 12 A of it through this connector.
 - The CPU and PCI Express power connectors do not pass through this board. Their +12 V current is not measured.
-- **Temperature.** The design currents are what the pins and the copper are laid out for. They are not a still-air rating: contacts, shunts and copper can take up to 18 W then. By calculation, in still air and with all rails loaded together, the mean board temperature stays below 75 C at 40 % of the design currents (9.6 A on +3.3 V, 12 A on +5 V, 4.8 A on +12 V) up to 35 C ambient. Above that, move air over the board, measure the temperature at J1 and J2 and keep it at or below 75 C. [Section 9 of the design notes](docs/design-notes.md) has the figures.
-- **Voltage drop on +3.3 V.** At 24 A the contacts, the copper and the shunt can take up to 185 mV on the supply side, more than the 5 % tolerance of the rail (165 mV). At 9.6 A it is 74 mV. The wires of the jumper cable come on top.
+- **Temperature.** The design currents are not a still-air rating. By calculation, in still air and with all rails loaded together, the board stays below 75 C at J1 and J2 at one third of the design currents (8 A on +3.3 V, 10 A on +5 V, 4 A on +12 V, 2 A on +5 VSB, 24 A in total) up to 30 C ambient. Above that, move air over the board, stay below 48 A in total, measure the temperature at J1 and J2 and keep it at or below 75 C. [Section 9 of the design notes](docs/design-notes.md) has the calculation.
+- **Voltage drop on +3.3 V.** At 24 A the contacts, the copper and the shunt can take up to 185 mV on the supply side, more than the 5 % tolerance of the rail (165 mV). At 8 A it is 62 mV. The wires of the jumper cable and the drop in the COM pins come on top.
 - The current of +5 VSB is not measured. The +5 VSB supply also feeds this board.
 
 ## Connecting it
@@ -132,7 +133,7 @@ An INA219 measures against its own ground and cannot read a negative rail. Two M
 | `ATX.kicad_pro` | Project settings: ERC and DRC severities, board minimums, net classes |
 | `ATX.kicad_sch` | Schematic, one sheet |
 | `ATX.kicad_pcb` | The board, fully routed, zones filled |
-| `ATX.pretty/`, `Connector_ATX.pretty/`, `fp-lib-table` | The 20 footprints of the board: KiCad 10 library footprints with legend lines of 0.15 mm. Adapted further: the ESP32-S3 module (antenna beyond the board edge, thermal vias), SOT-563, the USB-C receptacle, larger holes for Q1 (1.0 mm) and for J3 and J4 (1.1 mm) |
+| `ATX.pretty/`, `Connector_ATX.pretty/`, `fp-lib-table` | The 20 footprints of the board: KiCad 10 library footprints with legend lines of 0.15 mm. Adapted further: the ESP32-S3 module (antenna beyond the board edge, thermal vias), SOT-563, the USB-C receptacle, larger holes for Q1 (1.0 mm) and for J3 and J4 (1.1 mm), larger rings around the test points |
 | `docs/design-notes.md` | Requirements, review of the first schematic, calculations, datasheet references |
 | `fab/` | Fabrication and assembly data: two archives, their contents unpacked, and a [description](fab/README.md) |
 | `overview.png` | Block diagram |
@@ -155,7 +156,9 @@ git clone https://github.com/KazmirFahrier/ATX-24-Pin-Inline-Power-Monitoring-Bo
 | Size | 105 mm x 60 mm, 105 mm x 66 mm with the module U2, which extends 6 mm beyond the edge |
 | Layers | 4, 70 um (2 oz) copper on all layers, 1.6 mm |
 | Surface finish | ENIG |
-| Smallest track and gap | 0.25 mm and 0.20 mm |
+| Smallest track | 0.25 mm |
+| Smallest gap | 0.20 mm between different nets, and between any two pieces of copper on a layer |
+| Special tolerance | +/-0.05 mm for the 48 pin holes and 4 peg holes of J1 and J2, see [fab/README.md](fab/README.md) |
 | Smallest via | 0.30 mm hole in a 0.85 mm pad |
 | Special processes | None: through vias only, not filled, no controlled impedance |
 
@@ -170,6 +173,17 @@ The checks below were run with KiCad 10.0.6 on 2026-12-22, with the zones refill
 - **Against a published capability table:** No value of the board is beyond a limit of this table. Two are exactly on it: the solder mask web of 0.20 mm between the pads of U6 and J5, and the legend lines of 0.15 mm.
 
 [fab/README.md](fab/README.md) describes the last three. No board has been built, so none of the electrical or thermal figures in this repository has been measured.
+
+## Board revisions
+
+No revision has been built.
+
+| Revision | Data issue | Date | Changes |
+|---|---|---|---|
+| 1.0 | 1 | 2026-12-22 | First board |
+| 1.1 | 2 | 2026-12-22 | J1, J2 and C4 changed to parts in production, larger holes for Q1, J3 and J4, legend and documents corrected |
+| 1.1 | 3 | 2026-12-22 | Legend 0.15 mm or more from all solder mask openings |
+| 1.2 | 4 | 2026-12-22 | Copper gaps inside a net opened or closed at J2 pins 5, 6 and 7 (0.125 mm and 0.013 mm before), three labels moved, sum limit of 48 A on the bottom legend, still-air limit lowered |
 
 ## Changes from the first version
 

@@ -7,10 +7,10 @@
 	(title_block
 		(title "ATX 24-Pin Inline Power Monitoring Board")
 		(date "2026-12-22")
-		(rev "1.1")
+		(rev "1.2")
 		(company "Kazmir Fahrier")
 		(comment 1 "Pass-through of all 24 pins; shunts in +3.3 V, +5 V, +12 V and -12 V")
-		(comment 2 "Design current 6 A per connector pin (Molex PS-5556-001 table 3)")
+		(comment 2 "Design current 6 A per connector pin (Molex PS-5556-001 table 3); all rails together 48 A (COM pins)")
 	)
 	(lib_symbols
 		(symbol "Amplifier_Operational:MCP6001-OT"
@@ -5866,7 +5866,7 @@
 		)
 		(uuid "498262f5-1c99-503e-a568-bea17f1ebe29")
 	)
-	(text "J1 takes the 24-pin plug of the power supply. J2 goes to the motherboard through a 24-wire jumper\n(2 x Molex 39-01-2240 with 5556 terminals, cavity n to cavity n). Design current 6 A per pin."
+	(text "J1 takes the 24-pin plug of the power supply. J2 goes to the motherboard through a 24-wire jumper\n(2 x Molex 39-01-2240 with 5556 terminals, cavity n to cavity n). Design current 6 A per pin; all rails together 48 A (8 COM pins)."
 		(exclude_from_sim no)
 		(at 17.78 30.48 0)
 		(effects

@@ -1,8 +1,8 @@
 ATX 24-PIN INLINE POWER MONITORING BOARD - FABRICATION NOTES
 ============================================================
 
-Board        ATX 24-Pin Inline Power Monitoring Board, revision 1.1
-Data issue   3, 2026-12-22
+Board        ATX 24-Pin Inline Power Monitoring Board, revision 1.2
+Data issue   4, 2026-12-22
 Project      https://github.com/KazmirFahrier/ATX-24-Pin-Inline-Power-Monitoring-Board  (MIT)
 
 This archive is complete for bare-board fabrication. Sections 1 to 4 say what to build.
@@ -17,8 +17,11 @@ should be needed.
   Finished thickness    1.6 mm +/- 10 %
   Base material         FR-4, Tg 150 C or higher
   FINISHED COPPER       70 um (2 oz) ON ALL FOUR LAYERS, INNER LAYERS INCLUDED.
-                        The board carries up to 30 A per rail. Do not reduce it.
-  Smallest track / gap  0.25 mm / 0.20 mm
+                        The board carries up to 30 A on one rail and 48 A in total.
+                        Do not reduce it.
+  Smallest track        0.25 mm
+  Smallest gap          0.20 mm, between any two pieces of copper, also of one net
+  Special tolerance     holes of J1 and J2 +/-0.05 mm, see section 4
   Smallest hole         0.3 mm, in a 0.85 mm pad
   Vias                  through vias only, covered with solder mask on both sides, not
                         filled. Exception: 12 holes in the ground pad of U2, section 6
@@ -109,21 +112,25 @@ should be needed.
   Copper is at least 0.22 mm from the wall of every non-plated hole.
   The non-plated holes may be drilled after plating.
   Hole tolerance for J1 and J2 (connector drawing): pin holes 1.40 +/-0.05 mm finished,
-  peg holes 3.00 +/-0.05 mm. Your standard tolerances are accepted for all other holes
+  peg holes 3.00 +/-0.05 mm. This is tighter than the usual +0.13/-0.08 mm. Please
+  confirm it. For the pin holes your press-fit tolerance is the right class, although
+  the pins are soldered. Your standard tolerances are accepted for all other holes
   and for the outline. There are no press-fit holes.
 
 
 5. FEATURES AT THE LIMIT OF THE PROCESS
 
-  None is tighter than the usual limits for 2 oz copper. The smallest features are:
+  One tolerance is tighter than usual: +/-0.05 mm for the holes of J1 and J2, section 4.
+  No feature is smaller than the usual limits for 2 oz copper. The smallest are:
   track 0.25 mm, gap 0.20 mm, plated ring 0.275 mm, mask web 0.20 mm (pads of U6 and J5),
   legend 0.16 mm from the nearest mask opening.
 
 
 6. ANSWERS TO THE USUAL QUESTIONS
 
-  - Drill size of the 0.3 mm via holes: your choice, up to 0.05 mm larger. Not for the 12
-    holes of 0.3 mm in the ground pad of U2: keep their ring at 0.254 mm or more.
+  - Drill size of the 0.3 mm via holes: your choice, up to 0.04 mm larger, so
+    that the ring stays at 0.254 mm or more. This includes the 12 holes in the ground
+    pad of U2.
   - Unused inner-layer pads of vias may be removed. Do not remove inner-layer pads of the
     connector pins of J1 and J2 (1.40 mm holes): they carry current.
   - The connector pins and the planes are joined by wide spokes or solid copper, as drawn.
