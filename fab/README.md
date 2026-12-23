@@ -1,6 +1,6 @@
 # ATX 24-Pin Inline Power Monitoring Board: fabrication and assembly data
 
-Data issue 5, generated on 2026-12-22 with KiCad 10.0.6 from `ATX.kicad_pcb` and `ATX.kicad_sch` in this repository.
+Data issue 6, generated on 2026-12-22 with KiCad 10.0.6 from `ATX.kicad_pcb` and `ATX.kicad_sch` in this repository.
 
 Status: ready to fabricate, not yet built or tested.
 
@@ -30,9 +30,9 @@ On the order form, choose:
 
 **In the remark field, write:**
 
-> 48 plated holes of 1.40 mm (J1, J2): finished size +/-0.05 mm, press-fit tolerance. 4 non-plated holes of 3.00 mm (J1, J2): +/-0.05 mm. 4 layers with 2 oz copper on all layers: stack-up as in ATX-fab-notes.txt. Please confirm these three points before production. See ATX-fab-notes.txt in the archive.
+> 48 plated holes of 1.40 mm (J1, J2): finished size +/-0.05 mm, press-fit tolerance. 4 non-plated holes of 3.00 mm (J1, J2): +/-0.05 mm. 4 layers with 2 oz copper on all layers: stack-up as in ATX-fab-notes.txt. Please confirm the hole tolerances and the stack-up before production. See ATX-fab-notes.txt in the archive.
 
-If they are not confirmed, do not release the order. JLCPCB applies the press-fit tolerance only to holes that are named in the remark, and publishes no stack-up for 2 oz inner copper.
+If they are not confirmed, do not release the order. JLCPCB applies the press-fit tolerance only to holes that are named in the remark, and its capabilities page gives no stack-up for 2 oz inner copper.
 
 **Assembly.** Send [`ATX-assembly.zip`](ATX-assembly.zip) as well. It holds the BOM, the placement files, the paste layers, the assembly drawing and the assembly notes. J1 to J4 and Q1 are through-hole parts: ask for through-hole assembly, or solder them yourself.
 
@@ -64,11 +64,11 @@ The Gerber files are RS-274X in mm. Their attributes are written as comments, so
 
 **1. Design rules.** KiCad 10.0.6 with the zones refilled: 0 errors, 0 unconnected items, 0 differences between board and schematic. Second refill: board file unchanged. There are no warnings, and no check is switched off or excluded.
 
-**2. The Gerber files carry the netlist.** The nets were rebuilt from the 4 copper Gerber files and the plated drill file alone, with a Gerber reader that is independent of KiCad, and compared with the IPC-D-356 netlist: 551 test points on 81 nets.
+**2. The Gerber files carry the netlist.** The nets were rebuilt from the 4 copper Gerber files and the plated drill file alone, with a Gerber reader that is independent of KiCad, and compared with the IPC-D-356 netlist: 551 test points: 548 on 81 nets and the 3 fiducials, which have no net.
 
 - Split nets: none.
 - Joined nets: none. The schematic intends none.
-- Copper that belongs to no net: none.
+- Copper that belongs to no net: the 3 fiducials only.
 
 **3. Checks a fabricator runs on incoming data**, made on the Gerber and drill files at 0.011 mm per pixel.
 
@@ -89,7 +89,7 @@ The Gerber files are RS-274X in mm. Their attributes are written as comments, so
 
 ## Against a published capability table
 
-The limits were read from the page of the fabricator on 2026-12-22. They are those JLCPCB publishes for multilayer boards with 2 oz copper ([capabilities page](https://jlcpcb.com/capabilities/pcb-capabilities)). Limits without a copper weight on that page are marked (1). The figures of this board come from KiCad's rule checker, those for solder mask and legend from the Gerber files. The smallest gap between different nets was checked in two ways: with a clearance rule of 0.20 mm the checker finds nothing, and the board statistics of KiCad give 0.203 mm as the smallest clearance of a track. KiCad does not check gaps inside one net. Those were searched on the Gerber files without regard to nets, between separate pieces of copper and in enclosed openings. Notches where a track meets its own pad or via taper to zero. They are inside one net and may be filled by the fabricator.
+The limits were read from the page of the fabricator on 2026-12-22. They are those JLCPCB publishes for multilayer boards with 2 oz copper ([capabilities page](https://jlcpcb.com/capabilities/pcb-capabilities)). Limits without a copper weight on that page are marked (1). The figures of this board come from KiCad's rule checker, those for solder mask and legend from the Gerber files. The smallest gap between different nets was checked in two ways: with a clearance rule of 0.20 mm the checker finds nothing, and the board statistics of KiCad give 0.203 mm as the smallest clearance of a track. KiCad does not check gaps inside one net. Those were searched on the Gerber files without regard to nets, between separate pieces of copper and in enclosed openings. Notches where a track meets a pad, a via or a filled area of its own net taper to zero. The fabricator may fill them.
 
 | Feature | Published limit | This board |
 |---|---|---|
@@ -118,4 +118,4 @@ The limits were read from the page of the fabricator on 2026-12-22. They are tho
 | Legend to pad (1) | 0.15 mm | 0.158 mm. Measured to the solder mask openings, which are drawn 1:1 with the pads |
 | Legend (1) | lines 0.15 mm, text 1.0 mm high | lines 0.15 mm, text 1.0 mm high |
 
-One item is outside the standard column and has to be confirmed: the hole tolerance of J1 and J2. No other value of the board is beyond a limit of this table. Two are exactly on it: the solder mask web of 0.20 mm between the pads of U6 and J5, and the legend lines of 0.15 mm.
+One item is outside the standard column and has to be confirmed: the hole tolerance of J1 and J2. The stack-up with 2 oz copper on all four layers is not a standard build and has to be confirmed too. No other value of the board is beyond a limit of this table. Two are exactly on it: the solder mask web of 0.20 mm between the pads of U6 and J5, and the legend lines of 0.15 mm.

@@ -2,12 +2,13 @@ ATX 24-PIN INLINE POWER MONITORING BOARD - FABRICATION NOTES
 ============================================================
 
 Board        ATX 24-Pin Inline Power Monitoring Board, revision 1.3
-Data issue   5, 2026-12-22
+Data issue   6, 2026-12-22
 Project      https://github.com/KazmirFahrier/ATX-24-Pin-Inline-Power-Monitoring-Board  (MIT)
 
 This archive is complete for bare-board fabrication. Sections 1 to 4 say what to build.
-Sections 5 and 6 answer the questions this board usually raises, so that no query
-should be needed.
+Two points need your confirmation: the stackup (section 3) and the hole tolerance of
+J1 and J2 (section 4). Sections 5 and 6 answer the other questions this board usually
+raises.
 
 
 1. REQUIREMENTS
@@ -125,8 +126,8 @@ should be needed.
   The smallest features are:
   track 0.25 mm, gap 0.20 mm, plated ring 0.275 mm, mask web 0.20 mm (pads of U6 and J5),
   legend 0.15 mm or more from the nearest mask opening.
-  Notches where a track meets its own pad or via taper to zero. They are inside one net:
-  you may fill them.
+  Notches where a track meets a pad, a via or a filled area of its own net taper to
+  zero. You may fill them.
 
 
 6. ANSWERS TO THE USUAL QUESTIONS

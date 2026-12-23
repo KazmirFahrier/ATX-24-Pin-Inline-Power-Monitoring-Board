@@ -175,10 +175,10 @@ The checks below were run with KiCad 10.0.6 on 2026-12-22, with the zones refill
 - **DRC:** 0 errors, 0 unconnected items, 0 warnings. No check is switched off or excluded.
 - **Board against schematic:** 0 differences.
 - **ERC:** 0 errors, 0 warnings. No check is switched off or excluded.
-- **Nets rebuilt from the Gerber and drill files** against the IPC-D-356 netlist: 551 test points on 81 nets (the 55 nets of the schematic and 26 unconnected pads). No net is split and no two nets are joined.
-- **The checks a fabricator runs on incoming data** (gaps, copper width, annular rings, hole and edge clearances, solder mask, legend, paste): no gap between two pieces of copper below 0.20 mm and nothing else below the design minimums. Notches where a track meets its own pad or via taper to zero; they are inside one net.
+- **Nets rebuilt from the Gerber and drill files** against the IPC-D-356 netlist: 551 test points: 548 on 81 nets (the 55 nets of the schematic and 26 unconnected pads) and the 3 fiducials, which have no net. No net is split and no two nets are joined.
+- **The checks a fabricator runs on incoming data** (gaps, copper width, annular rings, hole and edge clearances, solder mask, legend, paste): no gap between two pieces of copper below 0.20 mm and nothing else below the design minimums. Notches where a track meets a pad, a via or a filled area of its own net taper to zero.
 - **Legend to solder mask openings,** measured on the Gerber files: 0.158 mm or more on the top, 0.45 mm or more on the bottom. KiCad's own check does not cover this distance.
-- **Against a published capability table:** One item is outside the standard column and has to be confirmed by the fabricator: the hole tolerance of +/-0.05 mm at J1 and J2. No other value of the board is beyond a limit. Two are exactly on it: the solder mask web of 0.20 mm between the pads of U6 and J5, and the legend lines of 0.15 mm.
+- **Against a published capability table:** One item is outside the standard column and has to be confirmed by the fabricator: the hole tolerance of +/-0.05 mm at J1 and J2. The stack-up with 2 oz copper on all four layers is not a standard build and has to be confirmed too. No other value of the board is beyond a limit. Two are exactly on it: the solder mask web of 0.20 mm between the pads of U6 and J5, and the legend lines of 0.15 mm.
 
 [fab/README.md](fab/README.md) describes the last three. No board has been built, so none of the electrical or thermal figures in this repository has been measured.
 
@@ -193,6 +193,7 @@ No revision has been built.
 | 1.1 | 3 | 2026-12-22 | Legend 0.15 mm or more from all solder mask openings |
 | 1.2 | 4 | 2026-12-22 | Copper gaps inside a net opened or closed at J2 pins 5, 6 and 7 (0.125 mm and 0.013 mm before), three labels moved, sum limit of 48 A on the bottom legend, still-air limit lowered |
 | 1.3 | 5 | 2026-12-22 | Two enclosed openings of 0.10 and 0.11 mm in the copper of layer 1 filled, labels R17, R21, R35 and C19 moved, values with units and full descriptions in schematic and BOM, order remark names the special holes |
+| 1.3 | 6 | 2026-12-22 | Documents only: the points the fabricator has to confirm are the same in all documents, wording on fiducials and notches corrected. Board and production files unchanged |
 
 ## Changes from the first version
 
