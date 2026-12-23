@@ -1,6 +1,6 @@
 # ATX 24-Pin Inline Power Monitoring Board: fabrication and assembly data
 
-Data issue 2, generated on 2026-12-22 with KiCad 10.0.6 from `ATX.kicad_pcb` and `ATX.kicad_sch` in this repository.
+Data issue 3, generated on 2026-12-22 with KiCad 10.0.6 from `ATX.kicad_pcb` and `ATX.kicad_sch` in this repository.
 
 Status: ready to fabricate, not yet built or tested.
 
@@ -75,14 +75,14 @@ The Gerber files are RS-274X in mm. Their attributes are written as comments, so
 | Hole to hole, wall to wall | 0.69 mm or more |
 | Copper to board edge | nothing closer than 0.37 mm |
 | Solder mask | no opening exposes two nets; no web below 0.17 mm, the design value is 0.20 mm |
-| Legend | 0.16 mm or more to every mask opening, nothing outside the board; no line thinner than 0.15 mm |
+| Legend | smallest distance to a solder mask opening 0.158 mm on the top (at 120 pixels per mm; 0.164 mm calculated from the coordinates) and 0.45 mm on the bottom, test-point rings included; nothing outside the board; no line thinner than 0.15 mm |
 | Paste | nothing beside copper or outside a mask opening |
 
 **4. Plot variants.** Plotted without aperture macros: same image on all layers. Plotted with X2 attributes: same drawing commands, line for line.
 
 ## Against a published capability table
 
-The limits are those JLCPCB publishes for multilayer boards with 2 oz copper ([capabilities page](https://jlcpcb.com/capabilities/pcb-capabilities), read on 2026-12-22). Limits without a copper weight on that page are marked (1). The figures of this board come from KiCad's rule checker.
+The limits are those JLCPCB publishes for multilayer boards with 2 oz copper ([capabilities page](https://jlcpcb.com/capabilities/pcb-capabilities), read on 2026-12-22). Limits without a copper weight on that page are marked (1). The figures of this board come from KiCad's rule checker, those for solder mask and legend from the Gerber files. The smallest gap was checked in two ways: with a clearance rule of 0.20 mm the checker finds nothing, and the board statistics of KiCad give 0.203 mm as the smallest clearance of a track.
 
 | Feature | Published limit | This board |
 |---|---|---|

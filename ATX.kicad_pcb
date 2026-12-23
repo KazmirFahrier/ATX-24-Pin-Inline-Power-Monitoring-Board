@@ -223,7 +223,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 0 0.95)
+			(end 0 1)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -2030,7 +2030,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 0 0.95)
+			(end 0 1)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -5083,7 +5083,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C13"
-			(at 2.75 0 90)
+			(at 2.85 0 90)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "98fcde0b-f350-4a11-b87c-188e2f3843b1")
@@ -8730,7 +8730,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 0 0.95)
+			(end 0 1)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -9145,7 +9145,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C14"
-			(at 2.75 0 90)
+			(at 2.85 0 90)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "771a47e8-bd11-4229-bba5-c2f2831d02f5")
@@ -9919,7 +9919,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 0 0.95)
+			(end 0 1)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -11516,7 +11516,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 0 0.95)
+			(end 0 1)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -12459,7 +12459,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 0 0.95)
+			(end 0 1)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -13328,13 +13328,13 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C19"
-			(at 2.76 0 0)
+			(at 2.7 0 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "2a57f6ad-a49f-4288-8dc5-928e46f1679c")
 			(effects
 				(font
-					(size 1 1)
+					(size 1 0.85)
 					(thickness 0.15)
 				)
 			)
@@ -15181,7 +15181,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 0 0.95)
+			(end 0 1)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -18134,7 +18134,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C15"
-			(at 2.75 0 90)
+			(at 2.85 0 90)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "e6d9db97-7c86-4547-a636-fd23a0c2c38a")
@@ -19368,7 +19368,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 0 0.95)
+			(end 0 1)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -21692,7 +21692,7 @@
 		)
 	)
 	(gr_text "V -12V"
-		(at 134.5 88.25 0)
+		(at 134.5 88.35 0)
 		(layer "F.SilkS")
 		(uuid "3b30a55d-d69d-4450-8f4c-3c16c1ed2bd3")
 		(effects
@@ -21703,7 +21703,7 @@
 		)
 	)
 	(gr_text "SDA"
-		(at 135.1 93.25 0)
+		(at 135.25 93.35 0)
 		(layer "F.SilkS")
 		(uuid "f19cdab4-211b-42ea-ad2d-22b7b35c7b43")
 		(effects
@@ -21714,7 +21714,7 @@
 		)
 	)
 	(gr_text "I -12V"
-		(at 136 83.05 0)
+		(at 136 83.15 0)
 		(layer "F.SilkS")
 		(uuid "e324b96d-b95a-425e-b2a0-3c2c4976dbbb")
 		(effects
@@ -21736,7 +21736,7 @@
 		)
 	)
 	(gr_text "GND"
-		(at 139.7 88.25 0)
+		(at 139.7 88.35 0)
 		(layer "F.SilkS")
 		(uuid "2be33134-195e-4359-9a65-c3dc01e98f43")
 		(effects
@@ -21747,7 +21747,7 @@
 		)
 	)
 	(gr_text "SCL"
-		(at 140.1 93.25 0)
+		(at 140.1 93.35 0)
 		(layer "F.SilkS")
 		(uuid "ae87246d-13e5-4703-a02a-27abca5cb61d")
 		(effects
@@ -21758,7 +21758,7 @@
 		)
 	)
 	(gr_text "VBUS"
-		(at 141.5 103.25 0)
+		(at 141.5 103.35 0)
 		(layer "F.SilkS")
 		(uuid "abd1e3bf-2d40-4e63-8cc6-2e63bab2724a")
 		(effects
@@ -21780,7 +21780,7 @@
 		)
 	)
 	(gr_text "3V3"
-		(at 144.9 88.25 0)
+		(at 144.9 88.35 0)
 		(layer "F.SilkS")
 		(uuid "b4211739-9e18-4cf9-9911-aa581dfbeef7")
 		(effects
@@ -21791,7 +21791,7 @@
 		)
 	)
 	(gr_text "5VSB"
-		(at 145.1 93.25 0)
+		(at 145.1 93.35 0)
 		(layer "F.SilkS")
 		(uuid "f248e5c7-05c7-478f-83c4-e63aa1a1da1c")
 		(effects

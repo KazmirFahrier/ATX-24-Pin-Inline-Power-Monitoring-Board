@@ -166,6 +166,7 @@ The checks below were run with KiCad 10.0.6 on 2026-12-22, with the zones refill
 - **ERC:** 0 errors, 0 warnings. No check is switched off or excluded.
 - **Nets rebuilt from the Gerber and drill files** against the IPC-D-356 netlist: 551 test points on 81 nets (the 55 nets of the schematic and 26 unconnected pads). No net is split and no two nets are joined.
 - **The checks a fabricator runs on incoming data** (gaps, copper width, annular rings, hole and edge clearances, solder mask, legend, paste): nothing below the design minimums.
+- **Legend to solder mask openings,** measured on the Gerber files: 0.158 mm or more on the top, 0.45 mm or more on the bottom. KiCad's own check does not cover this distance.
 - **Against a published capability table:** No value of the board is beyond a limit of this table. Two are exactly on it: the solder mask web of 0.20 mm between the pads of U6 and J5, and the legend lines of 0.15 mm.
 
 [fab/README.md](fab/README.md) describes the last three. No board has been built, so none of the electrical or thermal figures in this repository has been measured.
