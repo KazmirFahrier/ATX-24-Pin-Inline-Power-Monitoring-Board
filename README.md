@@ -36,12 +36,13 @@ This repository holds the complete KiCad 10 project (schematic and board) and th
 - The rails cannot all run at their design current together: the eight COM pins limit the sum of the return currents to 48 A.
 - Some supplies offer more than 12 A on +12 V. Do not draw more than 12 A of it through this connector.
 - The CPU and PCI Express power connectors do not pass through this board. Their +12 V current is not measured.
-- At full load on all rails keep the ambient temperature at or below about 40 C, or move air over the board: the shunts are then an estimated 35 to 48 C above ambient in still air (calculated, see the design notes).
+- **Temperature.** The design currents are what the pins and the copper are laid out for. They are not a still-air rating: contacts, shunts and copper can take up to 18 W then. By calculation, in still air and with all rails loaded together, the mean board temperature stays below 75 C at 40 % of the design currents (9.6 A on +3.3 V, 12 A on +5 V, 4.8 A on +12 V) up to 35 C ambient. Above that, move air over the board, measure the temperature at J1 and J2 and keep it at or below 75 C. [Section 9 of the design notes](docs/design-notes.md) has the figures.
+- **Voltage drop on +3.3 V.** At 24 A the contacts, the copper and the shunt can take up to 185 mV on the supply side, more than the 5 % tolerance of the rail (165 mV). At 9.6 A it is 74 mV. The wires of the jumper cable come on top.
 - The current of +5 VSB is not measured. The +5 VSB supply also feeds this board.
 
 ## Connecting it
 
-J1 and J2 are two identical 24-pin headers (Molex Mini-Fit Jr. 5566 series, 39-29-9242).
+J1 and J2 are two identical 24-pin headers (Molex Mini-Fit Jr. 5566 series, 39-29-9247).
 
 1. Plug the 24-pin cable of the power supply into **J1** (`ATX_IN`).
 2. Connect **J2** (`ATX_OUT`) to the motherboard with a jumper cable. It is not part of the board and has to be made or bought:
@@ -60,7 +61,7 @@ USB carries data only and does not supply the board: without +5 VSB from the pow
 
 | Function | Reference | Part |
 |---|---|---|
-| Connectors to the supply and the motherboard | J1, J2 | Molex 39-29-9242 |
+| Connectors to the supply and the motherboard | J1, J2 | Molex 39-29-9247 (5566-24A2-210) |
 | Shunts, +3.3 V and +5 V | R23, R24 | Isabellenhuette BVR-M-R001-1.0, 1 mohm 1 %, four terminals |
 | Shunt, +12 V | R25 | Isabellenhuette BVR-I-R002-1.0, 2 mohm 1 %, four terminals |
 | Shunt, -12 V | R14 | Vishay WSL2512R2000FEA, 0.2 ohm 1 %, 1 W |
@@ -131,7 +132,7 @@ An INA219 measures against its own ground and cannot read a negative rail. Two M
 | `ATX.kicad_pro` | Project settings: ERC and DRC severities, board minimums, net classes |
 | `ATX.kicad_sch` | Schematic, one sheet |
 | `ATX.kicad_pcb` | The board, fully routed, zones filled |
-| `ATX.pretty/`, `Connector_ATX.pretty/`, `fp-lib-table` | The 20 footprints of the board: KiCad 10 library footprints with legend lines of 0.15 mm, and three adapted ones (ESP32-S3 module with the antenna beyond the board edge, SOT-563, USB-C receptacle) |
+| `ATX.pretty/`, `Connector_ATX.pretty/`, `fp-lib-table` | The 20 footprints of the board: KiCad 10 library footprints with legend lines of 0.15 mm. Adapted further: the ESP32-S3 module (antenna beyond the board edge, thermal vias), SOT-563, the USB-C receptacle, larger holes for Q1 (1.0 mm) and for J3 and J4 (1.1 mm) |
 | `docs/design-notes.md` | Requirements, review of the first schematic, calculations, datasheet references |
 | `fab/` | Fabrication and assembly data: two archives, their contents unpacked, and a [description](fab/README.md) |
 | `overview.png` | Block diagram |
@@ -151,7 +152,7 @@ git clone https://github.com/KazmirFahrier/ATX-24-Pin-Inline-Power-Monitoring-Bo
 
 | | |
 |---|---|
-| Size | 105 mm x 60 mm |
+| Size | 105 mm x 60 mm, 105 mm x 66 mm with the module U2, which extends 6 mm beyond the edge |
 | Layers | 4, 70 um (2 oz) copper on all layers, 1.6 mm |
 | Surface finish | ENIG |
 | Smallest track and gap | 0.25 mm and 0.20 mm |
@@ -165,7 +166,7 @@ The checks below were run with KiCad 10.0.6 on 2026-12-22, with the zones refill
 - **ERC:** 0 errors, 0 warnings. No check is switched off or excluded.
 - **Nets rebuilt from the Gerber and drill files** against the IPC-D-356 netlist: 551 test points on 81 nets (the 55 nets of the schematic and 26 unconnected pads). No net is split and no two nets are joined.
 - **The checks a fabricator runs on incoming data** (gaps, copper width, annular rings, hole and edge clearances, solder mask, legend, paste): nothing below the design minimums.
-- **Against a published capability table:** The board is inside every limit of the table. Two features sit exactly on a limit: the solder mask web of 0.20 mm between the pads of U6 and J5, and the legend lines of 0.15 mm.
+- **Against a published capability table:** No value of the board is beyond a limit of this table. Two are exactly on it: the solder mask web of 0.20 mm between the pads of U6 and J5, and the legend lines of 0.15 mm.
 
 [fab/README.md](fab/README.md) describes the last three. No board has been built, so none of the electrical or thermal figures in this repository has been measured.
 
@@ -199,7 +200,8 @@ The evidence for each point is in [docs/design-notes.md](docs/design-notes.md).
 - **Mounting hole H2** is close to the antenna of the module: use a nylon screw there, and keep the cables of J1 away from the antenna if the radio is used.
 - **Wi-Fi and Bluetooth** are not needed for the monitor. The antenna lies beyond the board edge, so they can be used. The regulator U1 is not sized for continuous transmission: at the 355 mA of continuous Wi-Fi transmission its calculated junction temperature passes 150 C above about 39 C ambient. See the design notes.
 - **Not included:** ESD protection parts at the USB connector, fuses or any other protection of the rails. The board relies on the protection in the power supply.
-- **Footprints of J1 and J2** are KiCad's standard footprints for the Molex 5566-24A2 header (39-29-9242), including the holes for the pegs. They were not compared with the Molex drawing, which could not be obtained. The polarity of D1 follows the KiCad convention that pad 1 is the cathode. Check both on the first board before the assembly of a series.
+- **Footprints compared with the makers' drawings.** J1 and J2 with Molex drawing SDA-5566-N\*2\*-\* rev. R5 (pitch, rows, pin and peg holes, position of circuit 1, latch side), J5 with GCT drawing USB4105 rev. B4, U2 with the module datasheet v1.8, figure 11-1, the shunts, semiconductors, buttons and pin headers with their datasheets. No difference in pin order or orientation was found. The fit of real parts has not been tried.
+- **Availability, read from distributor pages on 2026-12-22:** the Vishay shunt WSL2512R2000FEA (R14) is active but was on long back order at one distributor. CC0603KRX7R8BB105 and CL31A226KAHNNNE were out of stock at one distributor and in stock at another.
 - **References of the first schematic are kept.** R8, R9 and C12 no longer exist.
 
 ## Safety

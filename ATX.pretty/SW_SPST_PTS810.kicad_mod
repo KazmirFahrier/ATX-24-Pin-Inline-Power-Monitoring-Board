@@ -57,7 +57,7 @@
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -2.2 -1.7)
-		(end -2.2 -1.58)
+		(end -2.2 -1.64)
 		(stroke
 			(width 0.15)
 			(type solid)
@@ -66,8 +66,8 @@
 		(uuid "fb1ce9e5-6ef8-4898-8a3d-20897f6f8c99")
 	)
 	(fp_line
-		(start -2.2 -0.57)
-		(end -2.2 0.57)
+		(start -2.2 -0.51)
+		(end -2.2 0.51)
 		(stroke
 			(width 0.15)
 			(type solid)
@@ -76,7 +76,7 @@
 		(uuid "fdec92e7-ca52-45a0-b374-9581e9a65c44")
 	)
 	(fp_line
-		(start -2.2 1.58)
+		(start -2.2 1.64)
 		(end -2.2 1.7)
 		(stroke
 			(width 0.15)
@@ -106,7 +106,7 @@
 		(uuid "782e9972-3c8e-4217-a078-8fc7054ed8bd")
 	)
 	(fp_line
-		(start 2.2 -1.58)
+		(start 2.2 -1.64)
 		(end 2.2 -1.7)
 		(stroke
 			(width 0.15)
@@ -116,8 +116,8 @@
 		(uuid "0d394bb1-4f79-428e-b66c-b52787b2b461")
 	)
 	(fp_line
-		(start 2.2 0.57)
-		(end 2.2 -0.57)
+		(start 2.2 0.51)
+		(end 2.2 -0.51)
 		(stroke
 			(width 0.15)
 			(type solid)
@@ -127,7 +127,7 @@
 	)
 	(fp_line
 		(start 2.2 1.7)
-		(end 2.2 1.58)
+		(end 2.2 1.64)
 		(stroke
 			(width 0.15)
 			(type solid)

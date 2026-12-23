@@ -7,7 +7,7 @@
 	(title_block
 		(title "ATX 24-Pin Inline Power Monitoring Board")
 		(date "2026-12-22")
-		(rev "1.0")
+		(rev "1.1")
 		(company "Kazmir Fahrier")
 		(comment 1 "Pass-through of all 24 pins; shunts in +3.3 V, +5 V, +12 V and -12 V")
 		(comment 2 "Design current 6 A per connector pin (Molex PS-5556-001 table 3)")
@@ -14274,7 +14274,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 266.7 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -14285,7 +14285,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR61C226KE15L"
+		(property "MPN" "CL31A226KAHNNNE"
 			(at 266.7 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -16709,7 +16709,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.molex.com/en-us/products/part-detail/39299242"
+		(property "Datasheet" "https://www.molex.com/en-us/products/part-detail/39299247"
 			(at 170.18 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -16742,7 +16742,7 @@
 				)
 			)
 		)
-		(property "MPN" "39-29-9242"
+		(property "MPN" "39-29-9247"
 			(at 170.18 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -23505,7 +23505,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.molex.com/en-us/products/part-detail/39299242"
+		(property "Datasheet" "https://www.molex.com/en-us/products/part-detail/39299247"
 			(at 48.26 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -23538,7 +23538,7 @@
 				)
 			)
 		)
-		(property "MPN" "39-29-9242"
+		(property "MPN" "39-29-9247"
 			(at 48.26 63.5 0)
 			(hide yes)
 			(show_name no)

@@ -1,6 +1,6 @@
 # Design notes
 
-ATX 24-Pin Inline Power Monitoring Board, revision 1.0. All figures are calculated from the schematic and the datasheets in section 10. Nothing has been measured: no board has been built.
+ATX 24-Pin Inline Power Monitoring Board, revision 1.1. All figures are calculated from the schematic and the datasheets in section 10. Nothing has been measured: no board has been built.
 
 ## 1. Requirements
 
@@ -160,11 +160,13 @@ V(ADC) = 3.3 V x 9.1 / 24.1 - I(rail) x 0.0002 x 5664 ohm = 1.246 V - 1.133 V/A 
 
 **USB.** CC1 and CC2 have 5.1 kohm to ground, which marks a device. VBUS goes to test point TP8 and through R39 and R40 (100 kohm each) to IO21, which reads 2.5 V when a host is connected. IO21 is not an ADC1 input and no strapping pin.
 
-## 9. Copper and heat
+## 9. Copper, voltage drop and heat
 
-Four layers with 70 um (2 oz) copper. Layer 2 is a ground plane, interrupted only by holes. All figures of this section are calculated for 6 A in every connector pin (1 A on -12 V). None is measured.
+Four layers with 70 um (2 oz) copper. Layer 2 is a ground plane, interrupted only by holes. All figures of this section are calculated. None is measured.
 
-**Sheet calculation.** The filled areas of the final board file were solved as resistive sheets, all four layers together with the plated holes and vias, with copper at 60 C (0.28 mohm per square).
+### Loss and drop in the copper
+
+The filled areas of the final board file were solved as resistive sheets on a 0.2 mm grid, all four layers together with the plated holes and vias, with copper at 60 C (0.28 mohm per square), 6 A in every connector pin and 1 A on -12 V.
 
 | Path | Current | Layers | Loss | Mean drop | Drop to the farthest pin |
 |---|---|---|---|---|---|
@@ -178,35 +180,68 @@ Four layers with 70 um (2 oz) copper. Layer 2 is a ground plane, interrupted onl
 | +5 VSB, J1 to J2 | 6 A | 4 | 0.11 W | 18 mV | 18 mV |
 | COM, J2 to J1 | 48 A | 2, 3, with 1 and 4 | 0.36 W | 7 mV | 10 mV |
 
-**Narrowest sections**, with the formula of IPC-2221 for outer layers, I = 0.048 x dT^0.44 x A^0.725 (A in square mils). The formula assumes a long conductor in free air and ignores the ground plane 0.2 mm below. The sections beside the shunt pads are only 1 to 3 mm long between wide areas, so their real local rise is much lower.
+### Narrowest sections
 
-| Path | Current | Narrowest section | Rise by the formula |
+One formula for the whole table, IPC-2221: dT = (I / S)^(1/0.44), where S is the sum of k x A^0.725 over the conductors that share the current, A is the cross-section in square mils, k = 0.048 on layers 1 and 4 and k = 0.024 on layers 2 and 3. It assumes a long conductor and ignores the ground plane 0.2 mm below. The sections beside the shunt pads are 1 to 3 mm long between wide areas, so their local rise is lower. The rise is above the temperature of the board around them.
+
+| Path | Current | Narrowest section | dT |
 |---|---|---|---|
-| +3.3 V, J1 to R23 | 24 A | 6.4 mm on layer 1, at the shunt pad | 26 C |
-| +3.3 V, R23 to J2 | 24 A | 8.9 mm on layer 1 together with layer 4 | 11 C |
-| +3.3 V, branch to pin 12 of J2 | 6 A | 2.0 mm on layer 4 | 7 C |
-| +5 V, J1 to R24 | 30 A | 8.7 mm on layer 1, at the shunt pad | 26 C |
+| +3.3 V, J1 to R23 | 24 A | 6.4 mm on layer 1, at the shunt pad | 28 C |
+| +3.3 V, R23 to J2 | 24 A | 8.9 mm on layer 1, at the shunt pad | 16 C |
+| +3.3 V, branch to pin 12 of J2 | 6 A | 2.0 mm on layer 4 | 8 C |
+| +5 V, J1 to R24 | 30 A | 8.7 mm on layer 1, at the shunt pad | 28 C |
 | +5 V, R24 to J2 | 30 A | 7.1 mm on layer 1, at the shunt pad | 40 C |
-| +12 V, J1 to R25 | 12 A | 5.4 mm on layers 3 and 4 together | 9 C |
+| +12 V, J1 to R25 | 12 A | 3.0 mm on layer 3 with 2.0 mm on layer 4, between the pins of J1 | 12 C |
 | +12 V, R25 to J2 | 12 A | 5.3 mm on layer 1 | 8 C |
-| +5 VSB | 6 A | 2.0 mm on layer 4 | 8 C |
+| +5 VSB | 6 A | 2.0 mm on layer 4, between the pins of J1 | 8 C |
 | -12 V | 1 A | 1.0 mm on layer 4 | below 1 C |
 
-**Vias.** Where a rail changes layers it uses vias with a 0.5 mm hole in a 1.1 mm pad: 12 on +3.3 V ahead of R23, 5 behind it, 8 on +5 V behind R24, 8 on +12 V ahead of R25, 2 on -12 V behind R14. The highest current in one of them is 2.7 A (+5 V behind R24), about 10 C by the same formula with 25 um of copper in the hole. The connector pins themselves join all layers.
+**Vias.** Where a rail changes layers it uses vias with a 0.5 mm hole in a 1.1 mm pad: 12 on +3.3 V ahead of R23, 5 behind it, 8 on +5 V behind R24, 8 on +12 V ahead of R25, 2 on -12 V behind R14. The highest current in one of them is 2.7 A (+5 V behind R24): 15 C by the same formula with k = 0.048 and 20 um of copper in the hole, 10 C with 25 um. The connector pins themselves join all layers.
 
 **Connector pins.** The pins of J1 and J2 have thermal reliefs so that they can be soldered: spokes of 1.5 mm in the rail areas and of 1.0 mm in the ground areas. Pin 9 has a solid connection on layer 4. Five ground pins of J2 (5, 7, 17, 18, 19) join the ground on layer 2 only.
 
-**Heat of the whole board.** With every rail at its design current at the same time the copper takes 1.7 W, the shunts 2.0 W and the electronics 0.3 to 0.5 W. With 7 to 10 W per square metre and kelvin on each side (still air) the shunts are then an estimated 35 to 48 C above the ambient temperature, without the heat of the connector contacts. This is an upper bound: the eight COM pins allow 48 A, not the sum of all rails. The limits that follow:
+### Voltage drop on +3.3 V
 
-- At full load keep the ambient temperature at or below about 40 C, or move air over the board.
-- The heat of copper and shunts falls with the square of the current: at half of the design currents it is a quarter.
-- The TMP102 reads the temperature of the board near the +12 V shunt, not of the air.
+Worst case at 24 A, with the maximum of 10 mohm that PS-5556-001 allows for a new contact pair:
+
+| Part | Drop |
+|---|---|
+| Contact pairs at J1 and J2, 6 A each | 120 mV |
+| Copper, pin 12 | 17 + 24 = 41 mV |
+| Shunt R23 | 24 mV |
+| Supply side of the board | **185 mV** |
+
+- The tolerance of the +3.3 V rail is 5 %, 165 mV. The board alone can use all of it at 24 A, before the wires of the jumper cable and the drop on the COM side (again up to 120 mV in the contacts and 10 mV in the copper at 6 A per pin) are counted. Pin 13 does not correct this, see the README.
+- The drop is proportional to the current: 74 mV at 40 % of the design current (9.6 A).
+- On +5 V the same sum at 30 A is 120 + 21 + 30 = 171 mV of 250 mV. On +12 V at 12 A it is 120 + 11 + 24 = 155 mV of 600 mV.
+
+### Heat
+
+| Source, every rail at its design current | Loss |
+|---|---|
+| Contacts of J1 and J2: 40 loaded contacts (20 in each connector), 6 A, 10 mohm at most | 14.4 W |
+| Shunts R23, R24, R25, R14 | 2.0 W |
+| Copper of the board | 1.7 W |
+| Electronics | about 0.5 W |
+| Sum | 18.6 W |
+
+The contact figure uses the maximum resistance of the specification. Real contacts are usually better, but this has not been measured. Part of this heat leaves through the wires.
+
+**Limit for the board temperature: 75 C at J1 and J2.** The operating range of the connector ends at 105 C and includes 30 C of terminal rise (section 3). The module U2 allows 85 C.
+
+The board has 126 cm2 of surface on its two sides. With 7 to 10 W per square metre and kelvin in still air it gives off 0.09 to 0.13 W per kelvin. Heat spread evenly over the board is assumed; the shunts and the narrow sections run hotter.
+
+- **Still air, all rails loaded together:** 40 % of the design currents (9.6 A on +3.3 V, 12 A on +5 V, 4.8 A on +12 V, 2.4 A on +5 VSB) gives 0.16 x 18.1 W + 0.5 W = 3.4 W and a mean rise of 27 to 39 C. The board stays below 75 C up to an ambient temperature of 35 C.
+- **Design currents:** 18.6 W is four to five times what the board gives off in still air at 40 C above ambient (3.5 to 5.0 W). The design currents need forced air, and the temperature at J1 and J2 has to be measured and kept at or below 75 C. The eight COM pins allow 48 A in any case, not the sum of all rails.
+- The losses of contacts, shunts and copper grow with the square of the current. One rail alone can run higher than 40 %.
+- The TMP102 reads the temperature of the board near the +12 V shunt, not of the air and not at the connector pins.
 
 ## 10. Sources
 
 | Document | Used for |
 |---|---|
 | Molex PS-5556-001 rev. E1, Mini-Fit Jr. | Current per pin, contact resistance, temperature |
+| Molex SDA-5566-N\*2\*-\* rev. R5, vertical headers | Land pattern and hole sizes of J1 and J2 |
 | ATX12V Power Supply Design Guide 2.2 | Pin assignment, rail currents, PWR_OK, connector |
 | TI SBOS448G, INA219 | Ranges, offset, addresses, filter |
 | TI SBOS397I, TMP102 | Address, pinout, resolution |

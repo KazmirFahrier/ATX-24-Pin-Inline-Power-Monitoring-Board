@@ -1,8 +1,8 @@
 ATX 24-PIN INLINE POWER MONITORING BOARD - FABRICATION NOTES
 ============================================================
 
-Board        ATX 24-Pin Inline Power Monitoring Board, revision 1.0
-Data issue   1, 2026-12-22
+Board        ATX 24-Pin Inline Power Monitoring Board, revision 1.1
+Data issue   2, 2026-12-22
 Project      https://github.com/KazmirFahrier/ATX-24-Pin-Inline-Power-Monitoring-Board  (MIT)
 
 This archive is complete for bare-board fabrication. Sections 1 to 4 say what to build.
@@ -20,7 +20,8 @@ should be needed.
                         The board carries up to 30 A per rail. Do not reduce it.
   Smallest track / gap  0.25 mm / 0.20 mm
   Smallest hole         0.3 mm, in a 0.85 mm pad
-  Vias                  through vias only, covered with solder mask, not filled
+  Vias                  through vias only, covered with solder mask on both sides, not
+                        filled. Exception: 12 holes in the ground pad of U2, section 6
   Surface finish        ENIG
   Solder mask           green, both sides
   Legend                white, both sides
@@ -88,14 +89,14 @@ should be needed.
     0.30 mm      202   190 vias, pads of U2
     0.50 mm       35   35 vias
     0.60 mm        4   pads of J5 (slots, see below)
-    0.80 mm        3   pads of Q1
-    1.00 mm        8   pads of J3, J4
-    1.40 mm       48   pads of J1, J2
+    1.00 mm        3   pads of Q1
+    1.10 mm        8   pads of J3, J4
+    1.40 mm       48   pads of J1, J2: 1.40 +/-0.05 mm
 
   Non-plated, file ATX-NPTH.drl:
 
     0.65 mm        2   pads of J5
-    3.00 mm        4   pads of J1, J2
+    3.00 mm        4   pegs of J1, J2: 3.00 +/-0.05 mm
     3.20 mm        4   pads of H1 to H4
 
   Slots, centre line from - to, in mm:
@@ -107,19 +108,22 @@ should be needed.
 
   Copper is at least 0.22 mm from the wall of every non-plated hole.
   The non-plated holes may be drilled after plating.
-  Your standard tolerances for holes and outline are accepted. There are no press-fit
-  holes.
+  Hole tolerance for J1 and J2 (connector drawing): pin holes 1.40 +/-0.05 mm finished,
+  peg holes 3.00 +/-0.05 mm. Your standard tolerances are accepted for all other holes
+  and for the outline. There are no press-fit holes.
 
 
 5. FEATURES AT THE LIMIT OF THE PROCESS
 
   None is tighter than the usual limits for 2 oz copper. The smallest features are:
-  track 0.25 mm, gap 0.20 mm, plated ring 0.275 mm, mask web 0.20 mm (pads of U6 and J5).
+  track 0.25 mm, gap 0.20 mm, plated ring 0.275 mm, mask web 0.20 mm (pads of U6 and J5),
+  legend 0.16 mm from the nearest mask opening.
 
 
 6. ANSWERS TO THE USUAL QUESTIONS
 
-  - Drill size of the 0.3 mm via holes: your choice, up to 0.05 mm larger.
+  - Drill size of the 0.3 mm via holes: your choice, up to 0.05 mm larger. Not for the 12
+    holes of 0.3 mm in the ground pad of U2: keep their ring at 0.254 mm or more.
   - Unused inner-layer pads of vias may be removed. Do not remove inner-layer pads of the
     connector pins of J1 and J2 (1.40 mm holes): they carry current.
   - The connector pins and the planes are joined by wide spokes or solid copper, as drawn.
@@ -127,10 +131,13 @@ should be needed.
   - Solder mask openings are drawn 1:1 with the pads.
     You may resize them for your registration, as long as tracks next to pads stay covered.
     Mask webs narrower than your minimum may be removed.
-  - Do not open the solder mask over vias.
+  - Do not open the solder mask over vias. The 12 holes in the ground pad of U2 (0.30 mm)
+    are open on the top, because the pad is, and covered on the bottom. They are not
+    filled. Solder may enter them.
   - The antenna of the module U2 lies beyond the board edge. The edge below it must be
     free of tabs and burrs, and no copper may be added there.
-  - The legend is already clipped at the solder mask openings.
+  - The legend keeps 0.16 mm or more from every solder mask opening. It runs over tented
+    vias in places; print it there as well as it comes.
   - Do not add teardrops. Do not add copper thieving inside the board outline.
   - Your date code, UL mark and logo may go on the bottom legend, clear of the pads, or
     be left out. Nothing may be added in copper.

@@ -1,6 +1,6 @@
 # ATX 24-Pin Inline Power Monitoring Board: fabrication and assembly data
 
-Data issue 1, generated on 2026-12-22 with KiCad 10.0.6 from `ATX.kicad_pcb` and `ATX.kicad_sch` in this repository.
+Data issue 2, generated on 2026-12-22 with KiCad 10.0.6 from `ATX.kicad_pcb` and `ATX.kicad_sch` in this repository.
 
 Status: ready to fabricate, not yet built or tested.
 
@@ -13,7 +13,7 @@ On the order form, choose:
 | Option | Value |
 |---|---|
 | Layers | 4 |
-| Size | 105 mm x 60 mm |
+| Size | 105 mm x 60 mm (with the module U2 fitted: 105 mm x 66 mm) |
 | Thickness | 1.6 mm |
 | Material | FR-4, Tg 150 |
 | Copper | **2 oz outer, 2 oz inner**. The default is usually 1 oz outer and 0.5 oz inner: change both |
@@ -55,7 +55,7 @@ The Gerber files are RS-274X in mm. Their attributes are written as comments, so
 
 ## How the data was checked
 
-**1. Design rules.** KiCad 10.0.6 with the zones refilled: 0 errors, 0 unconnected items, 0 differences between board and schematic. Second refill: board file unchanged. The 0 warnings are listed in the [main README](../README.md).
+**1. Design rules.** KiCad 10.0.6 with the zones refilled: 0 errors, 0 unconnected items, 0 differences between board and schematic. Second refill: board file unchanged. There are no warnings, and no check is switched off or excluded.
 
 **2. The Gerber files carry the netlist.** The nets were rebuilt from the 4 copper Gerber files and the plated drill file alone, with a Gerber reader that is independent of KiCad, and compared with the IPC-D-356 netlist: 551 test points on 81 nets.
 
@@ -75,7 +75,7 @@ The Gerber files are RS-274X in mm. Their attributes are written as comments, so
 | Hole to hole, wall to wall | 0.69 mm or more |
 | Copper to board edge | nothing closer than 0.37 mm |
 | Solder mask | no opening exposes two nets; no web below 0.17 mm, the design value is 0.20 mm |
-| Legend | nothing on a mask opening or outside the board; no line thinner than 0.15 mm |
+| Legend | 0.16 mm or more to every mask opening, nothing outside the board; no line thinner than 0.15 mm |
 | Paste | nothing beside copper or outside a mask opening |
 
 **4. Plot variants.** Plotted without aperture macros: same image on all layers. Plotted with X2 attributes: same drawing commands, line for line.
@@ -93,8 +93,8 @@ The limits are those JLCPCB publishes for multilayer boards with 2 oz copper ([c
 | Via hole to hole (1) | 0.2 mm | more than 0.60 mm |
 | Pad hole to hole (1) | 0.45 mm | 0.69 mm |
 | Via hole to track, outer and inner (1) | 0.2 mm | 0.44 mm |
-| Plated component hole to track (1) | 0.28 mm, 0.35 mm recommended | 0.55 mm |
-| Inner layer, plated component hole to copper (1) | 0.3 mm | more than 0.47 mm |
+| Plated component hole to track (1) | 0.28 mm, 0.35 mm recommended | 0.47 mm |
+| Inner layer, plated component hole to copper (1) | 0.3 mm | 0.47 mm or more |
 | Non-plated hole to copper (1) | 0.2 mm | 0.22 mm |
 | Smallest non-plated hole (1) | 0.5 mm | 0.65 mm |
 | Plated slot (1) | 0.35 mm wide, length at least twice the width | 0.60 mm wide, 1.40 mm and 1.70 mm long |
@@ -102,6 +102,7 @@ The limits are those JLCPCB publishes for multilayer boards with 2 oz copper ([c
 | Pad to track, 1 oz figure | 0.1 mm | 0.20 mm |
 | SMD pad to pad (1) | 0.15 mm | 0.20 mm |
 | Solder mask web, 2 oz | 0.20 mm | 0.20 mm |
+| Legend to solder mask opening (1) | 0.15 mm | 0.16 mm |
 | Legend (1) | lines 0.15 mm, text 1.0 mm high | lines 0.15 mm, text 1.0 mm high |
 
-The board is inside every limit of the table. Two features sit exactly on a limit: the solder mask web of 0.20 mm between the pads of U6 and J5, and the legend lines of 0.15 mm.
+No value of the board is beyond a limit of this table. Two are exactly on it: the solder mask web of 0.20 mm between the pads of U6 and J5, and the legend lines of 0.15 mm.

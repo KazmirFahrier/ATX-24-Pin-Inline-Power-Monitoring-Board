@@ -106,6 +106,46 @@
 		(layer "F.CrtYd")
 		(uuid "eccb655f-cafe-4b4d-9ac7-992537bd997c")
 	)
+	(fp_line
+		(start -5.05 2.6)
+		(end -2.75 2.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "48d9134e-f235-56ef-9b9b-3f36dd030359")
+	)
+	(fp_line
+		(start -2.75 2.6)
+		(end -2.75 3.3375)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5e4bea30-9bbc-5cba-8ce4-63178cafeb89")
+	)
+	(fp_line
+		(start 2.75 2.6)
+		(end 2.75 3.3375)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b134b4e2-1ac1-558a-ae75-c2b5062f0b9b")
+	)
+	(fp_line
+		(start 5.05 2.6)
+		(end 2.75 2.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "024e7e91-5276-58a8-b5a1-ea353be4dece")
+	)
 	(fp_rect
 		(start -5.05 -3.3375)
 		(end 5.05 3.3375)

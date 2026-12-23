@@ -1,12 +1,14 @@
 (footprint "PinHeader_1x04_P2.54mm_Vertical"
 	(version 20260206)
-	(generator "kicad-footprint-generator")
+	(generator "pcbnew")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(descr "Through hole straight pin header, 1x04, 2.54mm pitch, single row")
 	(tags "Through hole pin header THT 1x04 2.54mm single row")
 	(property "Reference" "REF**"
 		(at 0 -2.38 0)
 		(layer "F.SilkS")
+		(uuid "e9907fce-5001-482d-afb1-a4b51036d479")
 		(effects
 			(font
 				(size 1 1)
@@ -17,6 +19,7 @@
 	(property "Value" "PinHeader_1x04_P2.54mm_Vertical"
 		(at 0 10 0)
 		(layer "F.Fab")
+		(uuid "361cc322-d36f-4014-acef-31321d384a16")
 		(effects
 			(font
 				(size 1 1)
@@ -24,10 +27,33 @@
 			)
 		)
 	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5abbff3a-03de-4fae-8dc8-48cf0ec4b2c0")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "88e0880c-05dd-4633-9401-1503074ee8dd")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
 	(property "KiLib_Generator" "connector/pin_header_socket"
 		(at 0 0 0)
 		(layer "F.SilkS")
 		(hide yes)
+		(uuid "30757f41-05b9-4f78-abe8-9fb5c80a053c")
 		(effects
 			(font
 				(size 1 1)
@@ -45,6 +71,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "19894a6d-44bd-408c-a6c6-245d46ff9532")
 	)
 	(fp_line
 		(start -1.38 0)
@@ -54,6 +81,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "80198c1d-c77f-4964-b379-e8b29561574c")
 	)
 	(fp_line
 		(start -1.38 1.27)
@@ -63,6 +91,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "9d7fb493-793d-422b-808b-3d495bbf2a34")
 	)
 	(fp_line
 		(start -1.38 1.27)
@@ -72,6 +101,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "6b533500-a37d-4e8d-a2d5-15a2fe1978a8")
 	)
 	(fp_line
 		(start -1.38 9)
@@ -81,6 +111,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "9cd4047f-4b58-473a-a8a7-50f75b59240f")
 	)
 	(fp_line
 		(start 1.38 1.27)
@@ -90,6 +121,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "020efc00-aa5e-4064-815d-ce914bbdd929")
 	)
 	(fp_rect
 		(start -1.77 -1.77)
@@ -100,6 +132,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
+		(uuid "a10579ba-0037-4345-8516-d1ec95dca150")
 	)
 	(fp_line
 		(start -1.27 -0.635)
@@ -109,6 +142,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "648d0941-6430-4e87-813b-d715aa831ab2")
 	)
 	(fp_line
 		(start -1.27 8.89)
@@ -118,6 +152,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "9958b91c-72a7-4724-96fe-c8aa848bd359")
 	)
 	(fp_line
 		(start -0.635 -1.27)
@@ -127,6 +162,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "9c28f29c-9091-4a9d-976d-1b4645b55b74")
 	)
 	(fp_line
 		(start 1.27 -1.27)
@@ -136,6 +172,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "a9822a58-1fc9-4109-bdb9-d27b030e000c")
 	)
 	(fp_line
 		(start 1.27 8.89)
@@ -145,10 +182,12 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "2eeffb11-b518-4be5-90ee-4cc3128ff19e")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 3.81 90)
 		(layer "F.Fab")
+		(uuid "c330076e-2cfb-46c4-9b56-d435d453d5a4")
 		(effects
 			(font
 				(size 1 1)
@@ -159,30 +198,34 @@
 	(pad "1" thru_hole rect
 		(at 0 0)
 		(size 1.7 1.7)
-		(drill 1)
+		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
+		(uuid "4b09b262-2997-44c6-89b1-31c10ae32403")
 	)
 	(pad "2" thru_hole circle
 		(at 0 2.54)
 		(size 1.7 1.7)
-		(drill 1)
+		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
+		(uuid "877dabb8-d8fa-4303-ab47-e0e7aea6834d")
 	)
 	(pad "3" thru_hole circle
 		(at 0 5.08)
 		(size 1.7 1.7)
-		(drill 1)
+		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
+		(uuid "5040f5b5-fd19-468e-a7bb-b848c64b505d")
 	)
 	(pad "4" thru_hole circle
 		(at 0 7.62)
 		(size 1.7 1.7)
-		(drill 1)
+		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
+		(uuid "749ffe22-eb70-4c7e-a4e2-27d3c2b45a07")
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x04_P2.54mm_Vertical.step"

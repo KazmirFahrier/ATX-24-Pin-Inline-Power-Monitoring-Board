@@ -210,6 +210,16 @@
 		(uuid "8a897ca0-8777-4773-bb1a-a9895ee8d39f")
 	)
 	(fp_line
+		(start -9 -6.3)
+		(end -6.9 -5.26)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8ffb1512-f5e2-5b6b-8f8d-04744fa733be")
+	)
+	(fp_line
 		(start -9 12.75)
 		(end -9 -12.75)
 		(stroke
@@ -228,6 +238,16 @@
 		)
 		(layer "F.Fab")
 		(uuid "7b4f6d54-7ed6-4901-bb69-20ba0e1e7347")
+	)
+	(fp_line
+		(start -6.9 -5.26)
+		(end -9 -4.2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d4530bd6-3e5c-54b5-8891-51f840b15b28")
 	)
 	(fp_line
 		(start 9 12.75)
