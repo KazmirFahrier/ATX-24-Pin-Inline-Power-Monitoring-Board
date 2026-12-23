@@ -140,12 +140,14 @@ An INA219 measures against its own ground and cannot read a negative rail. Two M
 | `ATX.kicad_sch` | Schematic, one sheet |
 | `ATX.kicad_pcb` | The board, fully routed, zones filled |
 | `ATX.pretty/`, `Connector_ATX.pretty/`, `fp-lib-table` | The 20 footprints of the board: KiCad 10 library footprints with legend lines of 0.15 mm. Adapted further: the ESP32-S3 module (antenna beyond the board edge, thermal vias), SOT-563, the USB-C receptacle, larger holes for Q1 (1.0 mm) and for J3 and J4 (1.1 mm), larger rings around the test points |
-| `ATX.kicad_sym`, `sym-lib-table` | The two header symbols of the project |
+| `ATX.kicad_sym`, `sym-lib-table` | The two header symbols used in the schematic |
 | `docs/ATX-schematic.pdf`, `docs/board-top.png` | The schematic as PDF, a rendering of the top side |
 | `docs/design-notes.md` | Requirements, review of the first schematic, calculations, datasheet references |
 | `fab/` | Fabrication and assembly data: two archives, the same files unpacked, and a [description](fab/README.md) |
 | `overview.png` | Block diagram |
 | `LICENSE` | MIT licence |
+
+The two symbols in `ATX.kicad_sym` and the footprints in `ATX.pretty` and `Connector_ATX.pretty` are copies or adapted copies of items from the official KiCad libraries, the work of the KiCad library contributors. The KiCad libraries are licensed under CC-BY-SA 4.0 with an exception for designs that use them (https://www.kicad.org/libraries/license/); these copied items remain under that licence.
 
 ## Opening the project
 
