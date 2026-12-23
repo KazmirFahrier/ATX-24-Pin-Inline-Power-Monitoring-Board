@@ -4,7 +4,11 @@ A board that sits between a desktop ATX power supply and the motherboard on the 
 
 This repository holds the complete KiCad 10 project (schematic and board) and the fabrication and assembly data.
 
-**Status: ready to fabricate, not yet built or tested.** There is no firmware in this repository.
+**Status: ready to fabricate, not yet built or tested.** To order boards, follow [fab/README.md](fab/README.md). Using the board also needs a 24-wire jumper cable that is not part of it, see [Connecting it](#connecting-it). There is no firmware in this repository.
+
+![Top side of the board, computer rendering](docs/board-top.png)
+
+The rendering shows revision 1.3 without J1, J2, R23, R24 and R25, for which KiCad has no 3D models.
 
 ![System overview](overview.png)
 
@@ -21,6 +25,8 @@ This repository holds the complete KiCad 10 project (schematic and board) and th
 ## Limit of the board
 
 **The design current is 6 A per connector pin. That is 12 A on +12 V, 24 A on +3.3 V and 30 A on +5 V for one rail, and 48 A for all rails together, because the eight COM pins carry the return of all of them.** The connector sets this limit: Molex product specification PS-5556-001 rev. E1, table 3, gives 6 A per circuit for 12 to 24 circuits with brass terminals and 16 or 18 AWG wire, for a terminal temperature rise of 30 C. With phosphor bronze terminals the same table gives 5 A.
+
+**In still air the calculated limit is lower: one third of these currents, 24 A for all rails together, up to 30 C ambient.** See Temperature below.
 
 | Rail | Pins of J1 and J2 | Design current | What a supply typically offers (1) |
 |---|---|---|---|
@@ -134,14 +140,16 @@ An INA219 measures against its own ground and cannot read a negative rail. Two M
 | `ATX.kicad_sch` | Schematic, one sheet |
 | `ATX.kicad_pcb` | The board, fully routed, zones filled |
 | `ATX.pretty/`, `Connector_ATX.pretty/`, `fp-lib-table` | The 20 footprints of the board: KiCad 10 library footprints with legend lines of 0.15 mm. Adapted further: the ESP32-S3 module (antenna beyond the board edge, thermal vias), SOT-563, the USB-C receptacle, larger holes for Q1 (1.0 mm) and for J3 and J4 (1.1 mm), larger rings around the test points |
+| `ATX.kicad_sym`, `sym-lib-table` | The two header symbols of the project |
+| `docs/ATX-schematic.pdf`, `docs/board-top.png` | The schematic as PDF, a rendering of the top side |
 | `docs/design-notes.md` | Requirements, review of the first schematic, calculations, datasheet references |
-| `fab/` | Fabrication and assembly data: two archives, their contents unpacked, and a [description](fab/README.md) |
+| `fab/` | Fabrication and assembly data: two archives, the same files unpacked, and a [description](fab/README.md) |
 | `overview.png` | Block diagram |
 | `LICENSE` | MIT licence |
 
 ## Opening the project
 
-Open `ATX.kicad_pro` with KiCad 10.0 or newer. All symbols and footprints are embedded in the schematic and board files, so no extra library is needed.
+Open `ATX.kicad_pro` with KiCad 10.0 or newer. All symbols and footprints are embedded in the schematic and board files, so no extra library is needed. The 3D view uses the model library of KiCad. It has no models for J1, J2, R23, R24 and R25, so these parts are missing there.
 
 ```bash
 git clone https://github.com/KazmirFahrier/ATX-24-Pin-Inline-Power-Monitoring-Board.git
@@ -157,7 +165,7 @@ git clone https://github.com/KazmirFahrier/ATX-24-Pin-Inline-Power-Monitoring-Bo
 | Layers | 4, 70 um (2 oz) copper on all layers, 1.6 mm |
 | Surface finish | ENIG |
 | Smallest track | 0.25 mm |
-| Smallest gap | 0.20 mm between different nets, and between any two pieces of copper on a layer |
+| Smallest gap | 0.20 mm between any two pieces of copper on a layer, of one net or of two |
 | Special tolerance | +/-0.05 mm for the 48 pin holes and 4 peg holes of J1 and J2, see [fab/README.md](fab/README.md) |
 | Smallest via | 0.30 mm hole in a 0.85 mm pad |
 | Special processes | None: through vias only, not filled, no controlled impedance |
@@ -168,9 +176,9 @@ The checks below were run with KiCad 10.0.6 on 2026-12-22, with the zones refill
 - **Board against schematic:** 0 differences.
 - **ERC:** 0 errors, 0 warnings. No check is switched off or excluded.
 - **Nets rebuilt from the Gerber and drill files** against the IPC-D-356 netlist: 551 test points on 81 nets (the 55 nets of the schematic and 26 unconnected pads). No net is split and no two nets are joined.
-- **The checks a fabricator runs on incoming data** (gaps, copper width, annular rings, hole and edge clearances, solder mask, legend, paste): nothing below the design minimums.
+- **The checks a fabricator runs on incoming data** (gaps, copper width, annular rings, hole and edge clearances, solder mask, legend, paste): no gap between two pieces of copper below 0.20 mm and nothing else below the design minimums. Notches where a track meets its own pad or via taper to zero; they are inside one net.
 - **Legend to solder mask openings,** measured on the Gerber files: 0.158 mm or more on the top, 0.45 mm or more on the bottom. KiCad's own check does not cover this distance.
-- **Against a published capability table:** No value of the board is beyond a limit of this table. Two are exactly on it: the solder mask web of 0.20 mm between the pads of U6 and J5, and the legend lines of 0.15 mm.
+- **Against a published capability table:** One item is outside the standard column and has to be confirmed by the fabricator: the hole tolerance of +/-0.05 mm at J1 and J2. No other value of the board is beyond a limit. Two are exactly on it: the solder mask web of 0.20 mm between the pads of U6 and J5, and the legend lines of 0.15 mm.
 
 [fab/README.md](fab/README.md) describes the last three. No board has been built, so none of the electrical or thermal figures in this repository has been measured.
 
@@ -184,6 +192,7 @@ No revision has been built.
 | 1.1 | 2 | 2026-12-22 | J1, J2 and C4 changed to parts in production, larger holes for Q1, J3 and J4, legend and documents corrected |
 | 1.1 | 3 | 2026-12-22 | Legend 0.15 mm or more from all solder mask openings |
 | 1.2 | 4 | 2026-12-22 | Copper gaps inside a net opened or closed at J2 pins 5, 6 and 7 (0.125 mm and 0.013 mm before), three labels moved, sum limit of 48 A on the bottom legend, still-air limit lowered |
+| 1.3 | 5 | 2026-12-22 | Two enclosed openings of 0.10 and 0.11 mm in the copper of layer 1 filled, labels R17, R21, R35 and C19 moved, values with units and full descriptions in schematic and BOM, order remark names the special holes |
 
 ## Changes from the first version
 

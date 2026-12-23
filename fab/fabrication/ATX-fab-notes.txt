@@ -1,8 +1,8 @@
 ATX 24-PIN INLINE POWER MONITORING BOARD - FABRICATION NOTES
 ============================================================
 
-Board        ATX 24-Pin Inline Power Monitoring Board, revision 1.2
-Data issue   4, 2026-12-22
+Board        ATX 24-Pin Inline Power Monitoring Board, revision 1.3
+Data issue   5, 2026-12-22
 Project      https://github.com/KazmirFahrier/ATX-24-Pin-Inline-Power-Monitoring-Board  (MIT)
 
 This archive is complete for bare-board fabrication. Sections 1 to 4 say what to build.
@@ -81,8 +81,9 @@ should be needed.
             prepreg, 0.20 mm
   Layer 4   70 um copper   rails, signal, ground
 
-  Your standard stackup for this thickness and copper weight may be used. The dielectrics
-  are free. Keep the copper weight and the finished thickness.
+  This stackup is a requirement, not a standard build: please confirm it. Layer order,
+  copper weight and finished thickness are fixed. You may propose other dielectric
+  thicknesses.
 
 
 4. HOLES
@@ -115,15 +116,17 @@ should be needed.
   peg holes 3.00 +/-0.05 mm. This is tighter than the usual +0.13/-0.08 mm. Please
   confirm it. For the pin holes your press-fit tolerance is the right class, although
   the pins are soldered. Your standard tolerances are accepted for all other holes
-  and for the outline. There are no press-fit holes.
+  and for the outline. No part is pressed in: only the tolerance is needed.
 
 
 5. FEATURES AT THE LIMIT OF THE PROCESS
 
   One tolerance is tighter than usual: +/-0.05 mm for the holes of J1 and J2, section 4.
-  No feature is smaller than the usual limits for 2 oz copper. The smallest are:
+  The smallest features are:
   track 0.25 mm, gap 0.20 mm, plated ring 0.275 mm, mask web 0.20 mm (pads of U6 and J5),
-  legend 0.16 mm from the nearest mask opening.
+  legend 0.15 mm or more from the nearest mask opening.
+  Notches where a track meets its own pad or via taper to zero. They are inside one net:
+  you may fill them.
 
 
 6. ANSWERS TO THE USUAL QUESTIONS
@@ -143,7 +146,7 @@ should be needed.
     filled. Solder may enter them.
   - The antenna of the module U2 lies beyond the board edge. The edge below it must be
     free of tabs and burrs, and no copper may be added there.
-  - The legend keeps 0.16 mm or more from every solder mask opening. It runs over tented
+  - The legend keeps 0.15 mm or more from every solder mask opening. It runs over tented
     vias in places; print it there as well as it comes.
   - Do not add teardrops. Do not add copper thieving inside the board outline.
   - Your date code, UL mark and logo may go on the bottom legend, clear of the pads, or

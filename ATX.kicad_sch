@@ -7,12 +7,1024 @@
 	(title_block
 		(title "ATX 24-Pin Inline Power Monitoring Board")
 		(date "2026-12-22")
-		(rev "1.2")
+		(rev "1.3")
 		(company "Kazmir Fahrier")
 		(comment 1 "Pass-through of all 24 pins; shunts in +3.3 V, +5 V, +12 V and -12 V")
-		(comment 2 "Design current 6 A per connector pin (Molex PS-5556-001 table 3); all rails together 48 A (COM pins)")
+		(comment 2 "Design current 6 A per connector pin; all rails together 48 A")
 	)
 	(lib_symbols
+		(symbol "ATX:Header_1x4"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Header_1x4"
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Header, 1 row of 4 circuits"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Header_1x4_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATX:Header_2x12_Top_Bottom"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 1.27 15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Header_2x12_Top_Bottom"
+				(at 1.27 -17.78 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Header, 2 rows of 12 circuits, numbered 1 to 12 in the first row and 13 to 24 in the second"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_2x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Header_2x12_Top_Bottom_1_1"
+				(rectangle
+					(start -1.27 13.97)
+					(end 3.81 -16.51)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 12.827)
+					(end 0 12.573)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 10.287)
+					(end 0 10.033)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 7.747)
+					(end 0 7.493)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 5.207)
+					(end 0 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -7.493)
+					(end 0 -7.747)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -10.033)
+					(end 0 -10.287)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -12.573)
+					(end 0 -12.827)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -15.113)
+					(end 0 -15.367)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 12.827)
+					(end 2.54 12.573)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 10.287)
+					(end 2.54 10.033)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 7.747)
+					(end 2.54 7.493)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 5.207)
+					(end 2.54 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 2.667)
+					(end 2.54 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 0.127)
+					(end 2.54 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 -2.413)
+					(end 2.54 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 -4.953)
+					(end 2.54 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 -7.493)
+					(end 2.54 -7.747)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 -10.033)
+					(end 2.54 -10.287)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 -12.573)
+					(end 2.54 -12.827)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 -15.113)
+					(end 2.54 -15.367)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 12.7 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 10.16 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 7.62 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 5.08 0)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -7.62 0)
+					(length 3.81)
+					(name "Pin_9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -10.16 0)
+					(length 3.81)
+					(name "Pin_10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -12.7 0)
+					(length 3.81)
+					(name "Pin_11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -15.24 0)
+					(length 3.81)
+					(name "Pin_12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 12.7 180)
+					(length 3.81)
+					(name "Pin_13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 10.16 180)
+					(length 3.81)
+					(name "Pin_14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 7.62 180)
+					(length 3.81)
+					(name "Pin_15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 5.08 180)
+					(length 3.81)
+					(name "Pin_16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 2.54 180)
+					(length 3.81)
+					(name "Pin_17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 0 180)
+					(length 3.81)
+					(name "Pin_18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -2.54 180)
+					(length 3.81)
+					(name "Pin_19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -5.08 180)
+					(length 3.81)
+					(name "Pin_20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -7.62 180)
+					(length 3.81)
+					(name "Pin_21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -10.16 180)
+					(length 3.81)
+					(name "Pin_22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -12.7 180)
+					(length 3.81)
+					(name "Pin_23"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "23"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -15.24 180)
+					(length 3.81)
+					(name "Pin_24"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "24"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Amplifier_Operational:MCP6001-OT"
 			(pin_names
 				(offset 0.127)
@@ -1034,1018 +2046,6 @@
 						)
 					)
 					(number "SH"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Connector_Generic:Conn_01x04"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x04"
-				(at 0 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x04_1_1"
-				(rectangle
-					(start -1.27 3.81)
-					(end 1.27 -6.35)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 2.667)
-					(end 0 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -4.953)
-					(end 0 -5.207)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -5.08 0)
-					(length 3.81)
-					(name "Pin_4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Connector_Generic:Conn_02x12_Top_Bottom"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 1.27 15.24 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_02x12_Top_Bottom"
-				(at 1.27 -17.78 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connector, double row, 02x12, top/bottom pin numbering scheme (row 1: 1...pins_per_row, row2: pins_per_row+1 ... num_pins), script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_2x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_02x12_Top_Bottom_1_1"
-				(rectangle
-					(start -1.27 13.97)
-					(end 3.81 -16.51)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 12.827)
-					(end 0 12.573)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 10.287)
-					(end 0 10.033)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 7.747)
-					(end 0 7.493)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 5.207)
-					(end 0 4.953)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 2.667)
-					(end 0 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -4.953)
-					(end 0 -5.207)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -7.493)
-					(end 0 -7.747)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -10.033)
-					(end 0 -10.287)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -12.573)
-					(end 0 -12.827)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -15.113)
-					(end 0 -15.367)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 12.827)
-					(end 2.54 12.573)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 10.287)
-					(end 2.54 10.033)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 7.747)
-					(end 2.54 7.493)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 5.207)
-					(end 2.54 4.953)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 2.667)
-					(end 2.54 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 0.127)
-					(end 2.54 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 -2.413)
-					(end 2.54 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 -4.953)
-					(end 2.54 -5.207)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 -7.493)
-					(end 2.54 -7.747)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 -10.033)
-					(end 2.54 -10.287)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 -12.573)
-					(end 2.54 -12.827)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 -15.113)
-					(end 2.54 -15.367)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 12.7 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 10.16 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 7.62 0)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 5.08 0)
-					(length 3.81)
-					(name "Pin_4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "Pin_5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -5.08 0)
-					(length 3.81)
-					(name "Pin_8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -7.62 0)
-					(length 3.81)
-					(name "Pin_9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -10.16 0)
-					(length 3.81)
-					(name "Pin_10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -12.7 0)
-					(length 3.81)
-					(name "Pin_11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -15.24 0)
-					(length 3.81)
-					(name "Pin_12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 12.7 180)
-					(length 3.81)
-					(name "Pin_13"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "13"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 10.16 180)
-					(length 3.81)
-					(name "Pin_14"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "14"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 7.62 180)
-					(length 3.81)
-					(name "Pin_15"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "15"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 5.08 180)
-					(length 3.81)
-					(name "Pin_16"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "16"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 2.54 180)
-					(length 3.81)
-					(name "Pin_17"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "17"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 0 180)
-					(length 3.81)
-					(name "Pin_18"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "18"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 -2.54 180)
-					(length 3.81)
-					(name "Pin_19"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "19"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 -5.08 180)
-					(length 3.81)
-					(name "Pin_20"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "20"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 -7.62 180)
-					(length 3.81)
-					(name "Pin_21"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "21"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 -10.16 180)
-					(length 3.81)
-					(name "Pin_22"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "22"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 -12.7 180)
-					(length 3.81)
-					(name "Pin_23"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "23"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 -15.24 180)
-					(length 3.81)
-					(name "Pin_24"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "24"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5692,7 +5692,7 @@
 	)
 	(rectangle
 		(start 370.84 17.78)
-		(end 408.94 76.2)
+		(end 406.4 76.2)
 		(stroke
 			(width 0)
 			(type dash)
@@ -5716,7 +5716,7 @@
 	)
 	(rectangle
 		(start 304.8 172.72)
-		(end 408.94 251.46)
+		(end 406.4 251.46)
 		(stroke
 			(width 0)
 			(type dash)
@@ -5788,7 +5788,7 @@
 	)
 	(rectangle
 		(start 304.8 81.28)
-		(end 408.94 170.18)
+		(end 406.4 170.18)
 		(stroke
 			(width 0)
 			(type dash)
@@ -6292,7 +6292,7 @@
 	)
 	(wire
 		(pts
-			(xy 127 167.64) (xy 129.54 167.64)
+			(xy 127 167.64) (xy 134.62 167.64)
 		)
 		(stroke
 			(width 0)
@@ -6432,7 +6432,7 @@
 	)
 	(wire
 		(pts
-			(xy 227.33 167.64) (xy 229.87 167.64)
+			(xy 228.6 167.64) (xy 231.14 167.64)
 		)
 		(stroke
 			(width 0)
@@ -6582,7 +6582,7 @@
 	)
 	(wire
 		(pts
-			(xy 153.67 180.34) (xy 151.13 180.34)
+			(xy 152.4 180.34) (xy 149.86 180.34)
 		)
 		(stroke
 			(width 0)
@@ -6672,7 +6672,7 @@
 	)
 	(wire
 		(pts
-			(xy 92.71 180.34) (xy 90.17 180.34)
+			(xy 91.44 180.34) (xy 88.9 180.34)
 		)
 		(stroke
 			(width 0)
@@ -6702,7 +6702,7 @@
 	)
 	(wire
 		(pts
-			(xy 92.71 187.96) (xy 90.17 187.96)
+			(xy 91.44 187.96) (xy 88.9 187.96)
 		)
 		(stroke
 			(width 0)
@@ -6762,7 +6762,7 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 187.96) (xy 102.87 187.96)
+			(xy 99.06 187.96) (xy 101.6 187.96)
 		)
 		(stroke
 			(width 0)
@@ -6802,7 +6802,7 @@
 	)
 	(wire
 		(pts
-			(xy 153.67 187.96) (xy 151.13 187.96)
+			(xy 152.4 187.96) (xy 149.86 187.96)
 		)
 		(stroke
 			(width 0)
@@ -6992,7 +6992,7 @@
 	)
 	(wire
 		(pts
-			(xy 219.71 167.64) (xy 217.17 167.64)
+			(xy 220.98 167.64) (xy 218.44 167.64)
 		)
 		(stroke
 			(width 0)
@@ -7112,7 +7112,7 @@
 	)
 	(wire
 		(pts
-			(xy 161.29 180.34) (xy 163.83 180.34)
+			(xy 160.02 180.34) (xy 162.56 180.34)
 		)
 		(stroke
 			(width 0)
@@ -7652,7 +7652,7 @@
 	)
 	(wire
 		(pts
-			(xy 161.29 187.96) (xy 163.83 187.96)
+			(xy 160.02 187.96) (xy 162.56 187.96)
 		)
 		(stroke
 			(width 0)
@@ -7782,7 +7782,7 @@
 	)
 	(wire
 		(pts
-			(xy 332.74 208.28) (xy 330.2 208.28)
+			(xy 332.74 208.28) (xy 325.12 208.28)
 		)
 		(stroke
 			(width 0)
@@ -8032,7 +8032,7 @@
 	)
 	(wire
 		(pts
-			(xy 31.75 180.34) (xy 29.21 180.34)
+			(xy 29.21 180.34) (xy 26.67 180.34)
 		)
 		(stroke
 			(width 0)
@@ -8052,7 +8052,7 @@
 	)
 	(wire
 		(pts
-			(xy 39.37 180.34) (xy 41.91 180.34)
+			(xy 36.83 180.34) (xy 39.37 180.34)
 		)
 		(stroke
 			(width 0)
@@ -8362,7 +8362,7 @@
 	)
 	(wire
 		(pts
-			(xy 31.75 187.96) (xy 29.21 187.96)
+			(xy 29.21 187.96) (xy 26.67 187.96)
 		)
 		(stroke
 			(width 0)
@@ -8432,7 +8432,7 @@
 	)
 	(wire
 		(pts
-			(xy 39.37 187.96) (xy 41.91 187.96)
+			(xy 36.83 187.96) (xy 39.37 187.96)
 		)
 		(stroke
 			(width 0)
@@ -8812,7 +8812,7 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 180.34) (xy 102.87 180.34)
+			(xy 99.06 180.34) (xy 101.6 180.34)
 		)
 		(stroke
 			(width 0)
@@ -9141,7 +9141,7 @@
 		(uuid "ffd5fe7e-bee5-56b8-86b3-1c82b726f942")
 	)
 	(label "SNS_12V_N"
-		(at 151.13 187.96 180)
+		(at 149.86 187.96 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9171,7 +9171,7 @@
 		(uuid "00effdce-fdba-5b91-b732-d200a1524d4d")
 	)
 	(label "U3_INN"
-		(at 41.91 187.96 0)
+		(at 39.37 187.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9501,7 +9501,7 @@
 		(uuid "31a6cced-22cc-5c48-ae81-75a42b519c71")
 	)
 	(label "SNS_5V_N"
-		(at 90.17 187.96 180)
+		(at 88.9 187.96 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9571,7 +9571,7 @@
 		(uuid "396b67e7-52b9-5393-a11d-c0ff8fc6da54")
 	)
 	(label "U3_INP"
-		(at 41.91 180.34 0)
+		(at 39.37 180.34 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9951,7 +9951,7 @@
 		(uuid "5d9ce2f8-bba8-5ebf-8616-762c60138a94")
 	)
 	(label "SNS_5V_P"
-		(at 90.17 180.34 180)
+		(at 88.9 180.34 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10081,7 +10081,7 @@
 		(uuid "6c77cea3-fde3-501c-89f8-5a2257c9f061")
 	)
 	(label "U4_INP"
-		(at 102.87 180.34 0)
+		(at 101.6 180.34 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10161,7 +10161,7 @@
 		(uuid "749bd623-2f3e-5404-87f6-407b6c275b05")
 	)
 	(label "EN"
-		(at 229.87 167.64 0)
+		(at 231.14 167.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10231,7 +10231,7 @@
 		(uuid "7f7da90d-43c0-5b2c-ae75-afecd84cf0dc")
 	)
 	(label "MCU_3V3"
-		(at 330.2 208.28 180)
+		(at 325.12 208.28 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10291,7 +10291,7 @@
 		(uuid "89d7d473-53f7-5016-925f-764df32e6c4d")
 	)
 	(label "U4_INN"
-		(at 102.87 187.96 0)
+		(at 101.6 187.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10401,7 +10401,7 @@
 		(uuid "97aaa6d3-147f-583e-9b2a-3fb68dd61af5")
 	)
 	(label "MCU_3V3"
-		(at 217.17 167.64 180)
+		(at 218.44 167.64 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10411,7 +10411,7 @@
 		(uuid "97e6df38-041a-597a-8f80-9f906cdd810d")
 	)
 	(label "SNS_12V_P"
-		(at 151.13 180.34 180)
+		(at 149.86 180.34 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10851,7 +10851,7 @@
 		(uuid "d492cc78-b3b9-5515-9295-dbf159cf0ba9")
 	)
 	(label "SNS_3V3_N"
-		(at 29.21 187.96 180)
+		(at 26.67 187.96 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10911,7 +10911,7 @@
 		(uuid "dd7fdcb2-6093-5876-9080-a4480b148c63")
 	)
 	(label "MCU_3V3"
-		(at 129.54 167.64 0)
+		(at 134.62 167.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10941,7 +10941,7 @@
 		(uuid "e14eadc1-b848-53b1-bf09-9e5b029ca124")
 	)
 	(label "SNS_3V3_P"
-		(at 29.21 180.34 180)
+		(at 26.67 180.34 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11031,7 +11031,7 @@
 		(uuid "e944edb6-2a4c-5865-bec1-cd176b493733")
 	)
 	(label "U5_INP"
-		(at 163.83 180.34 0)
+		(at 162.56 180.34 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11181,7 +11181,7 @@
 		(uuid "fa2f905b-0c17-5c59-8e8f-816408df1511")
 	)
 	(label "U5_INN"
-		(at 163.83 187.96 0)
+		(at 162.56 187.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11305,7 +11305,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 1 uF, 25 V, X7R, 10 %, 0603"
 			(at 63.5 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -11408,7 +11408,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 45.72 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -11458,7 +11458,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 96.52 187.96 90)
+		(at 95.25 187.96 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11468,7 +11468,7 @@
 		(dnp no)
 		(uuid "01cc6123-b2f5-5fb4-8648-d4d9093a7c36")
 		(property "Reference" "R29"
-			(at 93.62 185.76 90)
+			(at 96.45 186.06 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11478,8 +11478,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2"
-			(at 93.62 190.86 90)
+		(property "Value" "2.2 ohm"
+			(at 96.95 190.66 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11490,7 +11490,7 @@
 			)
 		)
 		(property "Footprint" "ATX:R_0603_1608Metric"
-			(at 96.52 187.96 0)
+			(at 95.25 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11501,7 +11501,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 96.52 187.96 0)
+			(at 95.25 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11511,8 +11511,8 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
-			(at 96.52 187.96 0)
+		(property "Description" "Resistor 2.2 ohm, 1 %, 0.1 W, thick film, 0603"
+			(at 95.25 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11523,7 +11523,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 96.52 187.96 0)
+			(at 95.25 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11534,7 +11534,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-072R2L"
-			(at 96.52 187.96 0)
+			(at 95.25 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11681,7 +11681,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x04")
+		(lib_id "ATX:Header_1x4")
 		(at 337.82 187.96 0)
 		(unit 1)
 		(body_style 1)
@@ -11735,7 +11735,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin header, 1 x 4, 2.54 mm, vertical"
 			(at 337.82 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -11801,7 +11801,7 @@
 		(dnp no)
 		(uuid "04a4441c-9b43-5bed-ad59-e3499fdfffba")
 		(property "Reference" "R4"
-			(at 319.68 244.18 90)
+			(at 323.78 244.48 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11812,7 +11812,7 @@
 			)
 		)
 		(property "Value" "5.1k"
-			(at 319.68 249.28 90)
+			(at 324.28 249.08 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11844,7 +11844,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 5.1 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 322.58 246.38 0)
 			(hide yes)
 			(show_name no)
@@ -12062,7 +12062,7 @@
 		(dnp no)
 		(uuid "08e256e0-a7a1-5765-a97f-67fdad6e20ab")
 		(property "Reference" "R34"
-			(at 88.54 260.69 90)
+			(at 92.64 260.99 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12073,7 +12073,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 88.54 265.79 90)
+			(at 93.14 265.59 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12105,7 +12105,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 100 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 91.44 262.89 0)
 			(hide yes)
 			(show_name no)
@@ -12155,7 +12155,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 35.56 180.34 90)
+		(at 33.02 180.34 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12165,7 +12165,7 @@
 		(dnp no)
 		(uuid "090fea53-5fb5-555b-bee0-27fc3bb8a374")
 		(property "Reference" "R26"
-			(at 32.66 178.14 90)
+			(at 34.22 178.44 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12175,8 +12175,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2"
-			(at 32.66 183.24 90)
+		(property "Value" "2.2 ohm"
+			(at 34.72 183.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12187,7 +12187,7 @@
 			)
 		)
 		(property "Footprint" "ATX:R_0603_1608Metric"
-			(at 35.56 180.34 0)
+			(at 33.02 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12198,7 +12198,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.56 180.34 0)
+			(at 33.02 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12208,8 +12208,8 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
-			(at 35.56 180.34 0)
+		(property "Description" "Resistor 2.2 ohm, 1 %, 0.1 W, thick film, 0603"
+			(at 33.02 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12220,7 +12220,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 35.56 180.34 0)
+			(at 33.02 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12231,7 +12231,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-072R2L"
-			(at 35.56 180.34 0)
+			(at 33.02 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12311,7 +12311,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 63.5 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -12440,7 +12440,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 157.48 180.34 90)
+		(at 156.21 180.34 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12450,7 +12450,7 @@
 		(dnp no)
 		(uuid "0c68c8fa-589b-5a13-8c6f-748c88cff5bd")
 		(property "Reference" "R30"
-			(at 154.58 178.14 90)
+			(at 157.41 178.44 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12460,8 +12460,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2"
-			(at 154.58 183.24 90)
+		(property "Value" "2.2 ohm"
+			(at 157.91 183.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12472,7 +12472,7 @@
 			)
 		)
 		(property "Footprint" "ATX:R_0603_1608Metric"
-			(at 157.48 180.34 0)
+			(at 156.21 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12483,7 +12483,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 157.48 180.34 0)
+			(at 156.21 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12493,8 +12493,8 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
-			(at 157.48 180.34 0)
+		(property "Description" "Resistor 2.2 ohm, 1 %, 0.1 W, thick film, 0603"
+			(at 156.21 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12505,7 +12505,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 157.48 180.34 0)
+			(at 156.21 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12516,7 +12516,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-072R2L"
-			(at 157.48 180.34 0)
+			(at 156.21 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12796,7 +12796,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 1 uF, 25 V, X7R, 10 %, 0603"
 			(at 124.46 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -12899,7 +12899,7 @@
 				)
 			)
 		)
-		(property "Description" "Push button switch, generic, two pins"
+		(property "Description" "Push button, normally open, 4.2 x 3.2 mm, SMD"
 			(at 228.6 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -13048,8 +13048,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.001"
-			(at 113.82 82.34 90)
+		(property "Value" "1 mohm"
+			(at 116.02 82.34 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13081,7 +13081,7 @@
 				)
 			)
 		)
-		(property "Description" "Shunt resistor with Kelvin connections"
+		(property "Description" "Shunt 1 mohm, 1 %, 7 W at 70 C, four terminals, 4026"
 			(at 109.22 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -13190,7 +13190,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 337.82 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -13318,7 +13318,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x04")
+		(lib_id "ATX:Header_1x4")
 		(at 337.82 208.28 0)
 		(unit 1)
 		(body_style 1)
@@ -13372,7 +13372,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin header, 1 x 4, 2.54 mm, vertical"
 			(at 337.82 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -13740,7 +13740,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 35.56 187.96 90)
+		(at 33.02 187.96 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13750,7 +13750,7 @@
 		(dnp no)
 		(uuid "21f78864-2496-5fef-b54f-2189fc75ba3e")
 		(property "Reference" "R27"
-			(at 32.66 185.76 90)
+			(at 34.22 186.06 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13760,8 +13760,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2"
-			(at 32.66 190.86 90)
+		(property "Value" "2.2 ohm"
+			(at 34.72 190.66 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13772,7 +13772,7 @@
 			)
 		)
 		(property "Footprint" "ATX:R_0603_1608Metric"
-			(at 35.56 187.96 0)
+			(at 33.02 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13783,7 +13783,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.56 187.96 0)
+			(at 33.02 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13793,8 +13793,8 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
-			(at 35.56 187.96 0)
+		(property "Description" "Resistor 2.2 ohm, 1 %, 0.1 W, thick film, 0603"
+			(at 33.02 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13805,7 +13805,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 35.56 187.96 0)
+			(at 33.02 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13816,7 +13816,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-072R2L"
-			(at 35.56 187.96 0)
+			(at 33.02 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13896,7 +13896,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 144.78 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -14263,7 +14263,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 22 uF, 25 V, X5R, 10 %, 1206"
 			(at 266.7 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -14402,7 +14402,7 @@
 		(dnp no)
 		(uuid "29e51654-b1ff-5186-8e81-db24eb05bde3")
 		(property "Reference" "R10"
-			(at 88.54 245.45 90)
+			(at 92.64 245.75 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14413,7 +14413,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 88.54 250.55 90)
+			(at 93.14 250.35 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14445,7 +14445,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 10 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 91.44 247.65 0)
 			(hide yes)
 			(show_name no)
@@ -14505,7 +14505,7 @@
 		(dnp no)
 		(uuid "2cfb6510-210e-51bb-800b-9267c161a1be")
 		(property "Reference" "R17"
-			(at 334.92 96.86 90)
+			(at 339.02 97.16 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14516,7 +14516,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 334.92 101.96 90)
+			(at 339.52 101.76 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14548,7 +14548,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 100 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 337.82 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -14765,7 +14765,7 @@
 		(dnp no)
 		(uuid "31777641-c9f5-5e5b-967d-4a5232c80ef9")
 		(property "Reference" "R32"
-			(at 42.82 260.69 90)
+			(at 46.92 260.99 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14776,7 +14776,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 42.82 265.79 90)
+			(at 47.42 265.59 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14808,7 +14808,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 1 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 45.72 262.89 0)
 			(hide yes)
 			(show_name no)
@@ -14946,7 +14946,7 @@
 		(dnp no)
 		(uuid "34b8a8bb-98b3-5c66-94e0-5e7d7e539627")
 		(property "Reference" "R14"
-			(at 106.32 114.64 90)
+			(at 110.42 114.94 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14956,8 +14956,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.2"
-			(at 106.32 119.74 90)
+		(property "Value" "0.2 ohm"
+			(at 110.92 119.54 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14989,7 +14989,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Current sense resistor 0.2 ohm, 1 %, 1 W, 2512"
 			(at 109.22 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -15250,7 +15250,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 91.44 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -15617,7 +15617,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 1 uF, 25 V, X7R, 10 %, 0603"
 			(at 223.52 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -15989,7 +15989,7 @@
 		(dnp no)
 		(uuid "51ed99d2-c596-50fc-b6b7-24fd23d703f6")
 		(property "Reference" "R40"
-			(at 365.4 244.18 90)
+			(at 369.5 244.48 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16000,7 +16000,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 365.4 249.28 90)
+			(at 370 249.08 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16032,7 +16032,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 100 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 368.3 246.38 0)
 			(hide yes)
 			(show_name no)
@@ -16214,7 +16214,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 45.72 270.51 0)
 			(hide yes)
 			(show_name no)
@@ -16465,7 +16465,7 @@
 		(dnp no)
 		(uuid "54c19241-55b6-5082-a53e-229fae8c8b78")
 		(property "Reference" "R36"
-			(at 291.74 61.3 90)
+			(at 295.84 61.6 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16476,7 +16476,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 291.74 66.4 90)
+			(at 296.34 66.2 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16508,7 +16508,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 100 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 294.64 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -16578,8 +16578,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.002"
-			(at 113.82 107.74 90)
+		(property "Value" "2 mohm"
+			(at 116.02 107.74 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16611,7 +16611,7 @@
 				)
 			)
 		)
-		(property "Description" "Shunt resistor with Kelvin connections"
+		(property "Description" "Shunt 2 mohm, 1 %, 6 W at 70 C, four terminals, 4026"
 			(at 109.22 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -16666,7 +16666,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_02x12_Top_Bottom")
+		(lib_id "ATX:Header_2x12_Top_Bottom")
 		(at 170.18 63.5 0)
 		(unit 1)
 		(body_style 1)
@@ -16720,7 +16720,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, double row, 02x12, top/bottom pin numbering scheme (row 1: 1...pins_per_row, row2: pins_per_row+1 ... num_pins), script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Header, 24 circuits, 2 rows, 4.20 mm, vertical, with pegs, tin, UL 94V-0"
 			(at 170.18 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -16968,8 +16968,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.001"
-			(at 113.82 56.94 90)
+		(property "Value" "1 mohm"
+			(at 116.02 56.94 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17001,7 +17001,7 @@
 				)
 			)
 		)
-		(property "Description" "Shunt resistor with Kelvin connections"
+		(property "Description" "Shunt 1 mohm, 1 %, 7 W at 70 C, four terminals, 4026"
 			(at 109.22 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -17304,7 +17304,7 @@
 		(dnp no)
 		(uuid "5d8de87f-9c02-5b94-bcf4-706eea673f81")
 		(property "Reference" "R11"
-			(at 88.54 253.07 90)
+			(at 92.64 253.37 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17315,7 +17315,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 88.54 258.17 90)
+			(at 93.14 257.97 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17347,7 +17347,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 1 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 91.44 255.27 0)
 			(hide yes)
 			(show_name no)
@@ -17797,7 +17797,7 @@
 		(dnp no)
 		(uuid "6b6dfca0-550f-5d1d-9072-d9ca569ed278")
 		(property "Reference" "R33"
-			(at 88.54 268.31 90)
+			(at 92.64 268.61 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17808,7 +17808,7 @@
 			)
 		)
 		(property "Value" "6.8k"
-			(at 88.54 273.41 90)
+			(at 93.14 273.21 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17840,7 +17840,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 6.8 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 91.44 270.51 0)
 			(hide yes)
 			(show_name no)
@@ -17943,7 +17943,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 1 uF, 25 V, X7R, 10 %, 0603"
 			(at 233.68 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -18046,7 +18046,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 391.16 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -18264,7 +18264,7 @@
 		(dnp no)
 		(uuid "7592f7f3-08cb-59e2-a82a-f2e38b6306fb")
 		(property "Reference" "R39"
-			(at 365.4 236.56 90)
+			(at 369.5 236.86 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18275,7 +18275,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 365.4 241.66 90)
+			(at 370 241.46 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18307,7 +18307,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 100 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 368.3 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -18602,7 +18602,7 @@
 		(dnp no)
 		(uuid "8350415d-4b75-55ce-b749-f92ff1fd5e05")
 		(property "Reference" "R38"
-			(at 263.8 185.76 90)
+			(at 267.9 186.06 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18613,7 +18613,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 263.8 190.86 90)
+			(at 268.4 190.66 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18645,7 +18645,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 10 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 266.7 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -18827,7 +18827,7 @@
 				)
 			)
 		)
-		(property "Description" "Zener diode"
+		(property "Description" "Zener diode 5.1 V, SOD-123"
 			(at 144.78 247.65 0)
 			(hide yes)
 			(show_name no)
@@ -18930,7 +18930,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 124.46 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -19148,7 +19148,7 @@
 		(dnp no)
 		(uuid "8a0eec6a-8352-5d5b-8ce0-b744f5806800")
 		(property "Reference" "R13"
-			(at 141.88 260.69 90)
+			(at 145.98 260.99 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19159,7 +19159,7 @@
 			)
 		)
 		(property "Value" "15k"
-			(at 141.88 265.79 90)
+			(at 146.48 265.59 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19191,7 +19191,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 15 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 144.78 262.89 0)
 			(hide yes)
 			(show_name no)
@@ -19251,7 +19251,7 @@
 		(dnp no)
 		(uuid "8b82f791-1ada-5022-95e0-2b73ba9a09d2")
 		(property "Reference" "R6"
-			(at 291.74 53.68 90)
+			(at 295.84 53.98 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19262,7 +19262,7 @@
 			)
 		)
 		(property "Value" "4.7k"
-			(at 291.74 58.78 90)
+			(at 296.34 58.58 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19294,7 +19294,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 4.7 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 294.64 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -19555,7 +19555,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 337.82 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -19694,7 +19694,7 @@
 		(dnp no)
 		(uuid "911e620e-5379-55dc-abc4-2f94fb6451ea")
 		(property "Reference" "R7"
-			(at 334.92 61.3 90)
+			(at 339.02 61.6 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19705,7 +19705,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 334.92 66.4 90)
+			(at 339.52 66.2 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19737,7 +19737,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 1 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 337.82 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -20032,7 +20032,7 @@
 		(dnp no)
 		(uuid "97b9fb5a-7dae-5063-8a9c-8d6340988152")
 		(property "Reference" "R20"
-			(at 334.92 129.88 90)
+			(at 339.02 130.18 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20043,7 +20043,7 @@
 			)
 		)
 		(property "Value" "33k"
-			(at 334.92 134.98 90)
+			(at 339.52 134.78 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20075,7 +20075,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 33 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 337.82 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -21043,7 +21043,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 266.7 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -21103,7 +21103,7 @@
 		(dnp no)
 		(uuid "a9c74d6a-a014-59f4-92e5-7e30db4d0174")
 		(property "Reference" "R18"
-			(at 334.92 104.48 90)
+			(at 339.02 104.78 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21114,7 +21114,7 @@
 			)
 		)
 		(property "Value" "56k"
-			(at 334.92 109.58 90)
+			(at 339.52 109.38 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21146,7 +21146,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 56 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 337.82 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -21284,7 +21284,7 @@
 		(dnp no)
 		(uuid "ab5af2ba-a832-5e10-bf69-f62e93d373a5")
 		(property "Reference" "R37"
-			(at 334.92 53.68 90)
+			(at 339.02 53.98 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21295,7 +21295,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 334.92 58.78 90)
+			(at 339.52 58.58 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21327,7 +21327,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 10 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 337.82 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -21588,7 +21588,7 @@
 				)
 			)
 		)
-		(property "Description" "Push button switch, generic, two pins"
+		(property "Description" "Push button, normally open, 4.2 x 3.2 mm, SMD"
 			(at 228.6 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -21648,7 +21648,7 @@
 		(dnp no)
 		(uuid "b23ec537-4b54-5c88-a71b-38a7d411edbc")
 		(property "Reference" "R21"
-			(at 334.92 147.66 90)
+			(at 339.02 147.96 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21659,7 +21659,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 334.92 152.76 90)
+			(at 339.52 152.56 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21691,7 +21691,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 100 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 337.82 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -21751,7 +21751,7 @@
 		(dnp no)
 		(uuid "b31430f8-ed6a-5dac-bab1-9304916b410a")
 		(property "Reference" "R35"
-			(at 141.88 253.07 90)
+			(at 145.98 253.37 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21762,7 +21762,7 @@
 			)
 		)
 		(property "Value" "51k"
-			(at 141.88 258.17 90)
+			(at 146.48 257.97 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21794,7 +21794,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 51 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 144.78 255.27 0)
 			(hide yes)
 			(show_name no)
@@ -22003,7 +22003,7 @@
 				)
 			)
 		)
-		(property "Description" "Light emitting diode"
+		(property "Description" "LED, green, 0603"
 			(at 337.82 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -22262,7 +22262,7 @@
 		(dnp no)
 		(uuid "c308d756-e5b0-54d9-b878-38b9d3856e31")
 		(property "Reference" "R22"
-			(at 334.92 155.28 90)
+			(at 339.02 155.58 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22273,7 +22273,7 @@
 			)
 		)
 		(property "Value" "11k"
-			(at 334.92 160.38 90)
+			(at 339.52 160.18 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22305,7 +22305,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 11 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 337.82 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -22719,7 +22719,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 1 uF, 25 V, X7R, 10 %, 0603"
 			(at 233.68 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -23085,7 +23085,7 @@
 		(dnp no)
 		(uuid "d0e1971d-0881-5365-940a-633e655788b4")
 		(property "Reference" "R5"
-			(at 319.68 236.56 90)
+			(at 323.78 236.86 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23096,7 +23096,7 @@
 			)
 		)
 		(property "Value" "5.1k"
-			(at 319.68 241.66 90)
+			(at 324.28 241.46 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23128,7 +23128,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 5.1 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 322.58 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -23267,7 +23267,7 @@
 		(dnp no)
 		(uuid "d3acc632-f6f1-56dc-8bfa-cd850d4f7096")
 		(property "Reference" "R12"
-			(at 141.88 268.31 90)
+			(at 145.98 268.61 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23278,7 +23278,7 @@
 			)
 		)
 		(property "Value" "9.1k"
-			(at 141.88 273.41 90)
+			(at 146.48 273.21 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23310,7 +23310,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 9.1 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 144.78 270.51 0)
 			(hide yes)
 			(show_name no)
@@ -23413,7 +23413,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 185.42 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -23462,7 +23462,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_02x12_Top_Bottom")
+		(lib_id "ATX:Header_2x12_Top_Bottom")
 		(at 48.26 63.5 0)
 		(unit 1)
 		(body_style 1)
@@ -23516,7 +23516,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, double row, 02x12, top/bottom pin numbering scheme (row 1: 1...pins_per_row, row2: pins_per_row+1 ... num_pins), script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Header, 24 circuits, 2 rows, 4.20 mm, vertical, with pegs, tin, UL 94V-0"
 			(at 48.26 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -23800,7 +23800,7 @@
 		(dnp no)
 		(uuid "e09dd61e-1004-57a6-af90-dd81d6928fa8")
 		(property "Reference" "R2"
-			(at 319.68 221.32 90)
+			(at 323.78 221.62 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23811,7 +23811,7 @@
 			)
 		)
 		(property "Value" "4.7k"
-			(at 319.68 226.42 90)
+			(at 324.28 226.22 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23843,7 +23843,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 4.7 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 322.58 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -23893,7 +23893,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 96.52 180.34 90)
+		(at 95.25 180.34 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23903,7 +23903,7 @@
 		(dnp no)
 		(uuid "e0db6395-89ac-56b9-88c3-b91c46d9ae3c")
 		(property "Reference" "R28"
-			(at 93.62 178.14 90)
+			(at 96.45 178.44 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23913,8 +23913,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2"
-			(at 93.62 183.24 90)
+		(property "Value" "2.2 ohm"
+			(at 96.95 183.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23925,7 +23925,7 @@
 			)
 		)
 		(property "Footprint" "ATX:R_0603_1608Metric"
-			(at 96.52 180.34 0)
+			(at 95.25 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23936,7 +23936,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 96.52 180.34 0)
+			(at 95.25 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23946,8 +23946,8 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
-			(at 96.52 180.34 0)
+		(property "Description" "Resistor 2.2 ohm, 1 %, 0.1 W, thick film, 0603"
+			(at 95.25 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23958,7 +23958,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 96.52 180.34 0)
+			(at 95.25 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23969,7 +23969,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-072R2L"
-			(at 96.52 180.34 0)
+			(at 95.25 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24084,7 +24084,7 @@
 		(dnp no)
 		(uuid "e4f82adf-7572-5450-90c4-a3e4480e8382")
 		(property "Reference" "R19"
-			(at 334.92 122.26 90)
+			(at 339.02 122.56 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24095,7 +24095,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 334.92 127.36 90)
+			(at 339.52 127.16 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24127,7 +24127,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 100 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 337.82 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -24230,7 +24230,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 337.82 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -24290,7 +24290,7 @@
 		(dnp no)
 		(uuid "e68d2e58-5176-5beb-8eea-e5a596c5e33b")
 		(property "Reference" "R3"
-			(at 319.68 228.94 90)
+			(at 323.78 229.24 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24301,7 +24301,7 @@
 			)
 		)
 		(property "Value" "4.7k"
-			(at 319.68 234.04 90)
+			(at 324.28 233.84 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24333,7 +24333,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 4.7 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 322.58 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -24715,7 +24715,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 157.48 187.96 90)
+		(at 156.21 187.96 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24725,7 +24725,7 @@
 		(dnp no)
 		(uuid "eabfc048-3e68-5573-b382-e1a105da5dbd")
 		(property "Reference" "R31"
-			(at 154.58 185.76 90)
+			(at 157.41 186.06 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24735,8 +24735,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2"
-			(at 154.58 190.86 90)
+		(property "Value" "2.2 ohm"
+			(at 157.91 190.66 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24747,7 +24747,7 @@
 			)
 		)
 		(property "Footprint" "ATX:R_0603_1608Metric"
-			(at 157.48 187.96 0)
+			(at 156.21 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24758,7 +24758,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 157.48 187.96 0)
+			(at 156.21 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24768,8 +24768,8 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
-			(at 157.48 187.96 0)
+		(property "Description" "Resistor 2.2 ohm, 1 %, 0.1 W, thick film, 0603"
+			(at 156.21 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24780,7 +24780,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 157.48 187.96 0)
+			(at 156.21 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24791,7 +24791,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-072R2L"
-			(at 157.48 187.96 0)
+			(at 156.21 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25104,7 +25104,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 1 uF, 25 V, X7R, 10 %, 0603"
 			(at 185.42 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -25164,7 +25164,7 @@
 		(dnp no)
 		(uuid "f4d6cae6-3951-516b-9341-1d25b63a61aa")
 		(property "Reference" "R16"
-			(at 42.82 253.07 90)
+			(at 46.92 253.37 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25175,7 +25175,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 42.82 258.17 90)
+			(at 47.42 257.97 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25207,7 +25207,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 10 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 45.72 255.27 0)
 			(hide yes)
 			(show_name no)
@@ -25841,7 +25841,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 223.52 167.64 90)
+		(at 224.79 167.64 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25851,7 +25851,7 @@
 		(dnp no)
 		(uuid "fba3a0df-7f9f-58e1-b10d-8738c1d901bd")
 		(property "Reference" "R1"
-			(at 220.62 165.44 90)
+			(at 225.99 165.74 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25862,7 +25862,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 220.62 170.54 90)
+			(at 226.49 170.34 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25873,7 +25873,7 @@
 			)
 		)
 		(property "Footprint" "ATX:R_0603_1608Metric"
-			(at 223.52 167.64 0)
+			(at 224.79 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25884,7 +25884,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 223.52 167.64 0)
+			(at 224.79 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25894,8 +25894,8 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
-			(at 223.52 167.64 0)
+		(property "Description" "Resistor 10 kohm, 1 %, 0.1 W, thick film, 0603"
+			(at 224.79 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25906,7 +25906,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 223.52 167.64 0)
+			(at 224.79 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25917,7 +25917,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-0710KL"
-			(at 223.52 167.64 0)
+			(at 224.79 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25954,7 +25954,7 @@
 		(dnp no)
 		(uuid "fc49248f-e021-5323-821a-fd317e077a14")
 		(property "Reference" "R15"
-			(at 42.82 245.45 90)
+			(at 46.92 245.75 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25965,7 +25965,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 42.82 250.55 90)
+			(at 47.42 250.35 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25997,7 +25997,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 100 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 45.72 247.65 0)
 			(hide yes)
 			(show_name no)

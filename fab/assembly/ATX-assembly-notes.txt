@@ -1,16 +1,15 @@
 ATX 24-PIN INLINE POWER MONITORING BOARD - ASSEMBLY NOTES
 =========================================================
 
-Board        ATX 24-Pin Inline Power Monitoring Board, revision 1.2
-Data issue   4, 2026-12-22
+Board        ATX 24-Pin Inline Power Monitoring Board, revision 1.3
+Data issue   5, 2026-12-22
 Project      https://github.com/KazmirFahrier/ATX-24-Pin-Inline-Power-Monitoring-Board  (MIT)
 
 
 1. FILES
 
   ATX-bom.csv               bill of materials: 35 lines, 77 parts to fit.
-                            Columns:
-                Reference, Qty, Value, Footprint, Manufacturer, MPN, Description.
+                            The descriptions give tolerance, voltage and dielectric.
                             Every line has a manufacturer part number.
   ATX-top-pos.csv           placement, top side: 80 rows
   ATX-bottom-pos.csv        placement, bottom side: 0 rows
@@ -93,7 +92,7 @@ Project      https://github.com/KazmirFahrier/ATX-24-Pin-Inline-Power-Monitoring
 
   The paste files give the apertures. The fiducials and test points have no paste.
   Apertures are drawn 1:1 with the pads. The ground pad of U2 has nine windows of
-    0.9 x 0.9 mm (48 % of the pad). Stencil thickness 0.12 mm.
+  0.9 x 0.9 mm (48 % of the pad). Stencil thickness 0.12 mm.
 
 
 8. HOLDING THE BOARD

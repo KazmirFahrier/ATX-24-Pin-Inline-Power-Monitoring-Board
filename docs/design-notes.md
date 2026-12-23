@@ -1,6 +1,6 @@
 # Design notes
 
-ATX 24-Pin Inline Power Monitoring Board, revision 1.2. All figures are calculated from the schematic and the datasheets in section 10. Nothing has been measured: no board has been built.
+ATX 24-Pin Inline Power Monitoring Board, revision 1.3. All figures are calculated from the schematic and the datasheets in section 10. Nothing has been measured: no board has been built.
 
 ## 1. Requirements
 
@@ -202,7 +202,7 @@ One formula for the whole table, IPC-2221: dT = (I / S)^(1/0.44), where S is the
 
 **Connector pins.** The pins of J1 and J2 have thermal reliefs so that they can be soldered: spokes of 1.5 mm in the rail areas and of 1.0 mm in the ground areas. Pin 9 has a solid connection on layer 4. Five ground pins of J2 (5, 7, 17, 18, 19) join the ground on layer 2 only.
 
-**Gaps inside one net.** On layers 2 and 4 pin 6 of J2 is joined with the two +5 V vias beside it. On layer 2 three small areas without copper, between +5 V vias and the ground pins 5 and 7 of J2, keep the ground copper from ending in points that almost touch.
+**Gaps inside one net.** On layer 1 two short tracks, at pin 5 of U1 and pin 3 of U7, fill openings that were 0.11 and 0.10 mm wide. On layers 2 and 4 pin 6 of J2 is joined with the two +5 V vias beside it. On layer 2 three small areas without copper, between +5 V vias and the ground pins 5 and 7 of J2, keep the ground copper from ending in points that almost touch.
 
 ### Voltage drop on +3.3 V
 
@@ -246,7 +246,7 @@ The design currents of all rails at the same time (72 A, 9 A in each COM pin) ar
 **Limit for the board temperature: 75 C at J1 and J2.** The operating range of the connector ends at 105 C and includes 30 C of terminal rise (section 3). The module U2 allows 85 C.
 
 - **Still air: one third of the design currents on all rails together, up to 30 C ambient.** The hottest pin is then at 70 C at most by this calculation. At 40 % the same limit would allow 19 C ambient only.
-- **Above that: forced air,** up to 48 A in total. At two thirds of the design currents and 35 C ambient the air has to carry off 23 W per square metre and kelvin or more on both sides, two to three times what still air does. Measure the temperature at J1 and J2 and keep it at or below 75 C.
+- **Above that: forced air,** up to 48 A in total. At two thirds of the design currents and 35 C ambient the air has to carry off about 32 W per square metre and kelvin on both sides to keep the hottest pin at 75 C, three to five times what still air does. For +5 V, +12 V and +5 VSB at their design currents it is about 40 W. Measure the temperature at J1 and J2 and keep it at or below 75 C.
 - **Other mixtures of currents:** the losses of a pin grow with the square of its current. In still air keep each rail at or below its one-third value.
 - **Current sharing:** the calculation divides the current of a rail evenly over its pins. The Molex drawing says that the parts are not designed for current sharing. The ATX connector uses them in parallel all the same, and the pins of one rail share through their wires and contacts, so single pins can carry more than the average. This is one more reason to measure.
 - The TMP102 reads the temperature of the board near the +12 V shunt, not of the air and not at the connector pins.

@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "ATX")(type "KiCad")(uri "${KIPRJMOD}/ATX.kicad_sym")(options "")(descr "Header symbols of this project"))
+)

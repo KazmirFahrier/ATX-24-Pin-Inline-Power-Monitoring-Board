@@ -10,7 +10,7 @@
 	(title_block
 		(title "ATX 24-Pin Inline Power Monitoring Board")
 		(date "2026-12-22")
-		(rev "1.2")
+		(rev "1.3")
 		(company "Kazmir Fahrier")
 	)
 	(layers
@@ -305,7 +305,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 1 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -447,7 +447,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2"
+		(property "Value" "2.2 ohm"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(uuid "94c64f5a-66fb-4640-941b-95558c01b993")
@@ -469,7 +469,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 2.2 ohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -1023,7 +1023,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -1575,7 +1575,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin header, 1 x 4, 2.54 mm, vertical"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1844,7 +1844,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 22 uF, 25 V, X5R, 10 %, 1206"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2521,7 +2521,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 15 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2685,7 +2685,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2849,7 +2849,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -3013,7 +3013,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 4.7 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -3276,7 +3276,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3418,7 +3418,7 @@
 				)
 			)
 		)
-		(property "Value" "0.001"
+		(property "Value" "1 mohm"
 			(at 0 4.699 270)
 			(layer "F.Fab")
 			(uuid "26768b79-b1e8-4d08-af5e-22ae25161a09")
@@ -3442,7 +3442,7 @@
 				)
 			)
 		)
-		(property "Description" "Shunt resistor with Kelvin connections"
+		(property "Description" "Shunt 1 mohm, 1 %, 7 W at 70 C, four terminals, 4026"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3694,7 +3694,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 10 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4901,7 +4901,7 @@
 				)
 			)
 		)
-		(property "Description" "Light emitting diode"
+		(property "Description" "LED, green, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5116,7 +5116,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 1 uF, 25 V, X7R, 10 %, 0603"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5258,7 +5258,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2"
+		(property "Value" "2.2 ohm"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(uuid "c54c5140-c76b-4d63-bded-29986f9dd442")
@@ -5280,7 +5280,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 2.2 ohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -5422,7 +5422,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2"
+		(property "Value" "2.2 ohm"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(uuid "21dcdb83-4727-4c84-bc90-c43aeef020bd")
@@ -5444,7 +5444,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 2.2 ohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -5608,7 +5608,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5772,7 +5772,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, double row, 02x12, top/bottom pin numbering scheme (row 1: 1...pins_per_row, row2: pins_per_row+1 ... num_pins), script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Header, 24 circuits, 2 rows, 4.20 mm, vertical, with pegs, tin, UL 94V-0"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7787,7 +7787,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2"
+		(property "Value" "2.2 ohm"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(uuid "8404c3e5-6ec6-4b1e-93d5-0b0a7b7100f7")
@@ -7809,7 +7809,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 2.2 ohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -7975,7 +7975,7 @@
 				)
 			)
 		)
-		(property "Description" "Zener diode"
+		(property "Description" "Zener diode 5.1 V, SOD-123"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8347,7 +8347,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R21"
-			(at 2.325 0 0)
+			(at 2.2 0 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "064cfc6a-0c27-413a-a2cf-d63ebbb0e33c")
@@ -8380,7 +8380,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 100 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -8544,7 +8544,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 1 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -9178,7 +9178,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 1 uF, 25 V, X7R, 10 %, 0603"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9342,7 +9342,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 5.1 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -10403,7 +10403,7 @@
 				)
 			)
 		)
-		(property "Description" "Push button switch, generic, two pins"
+		(property "Description" "Push button, normally open, 4.2 x 3.2 mm, SMD"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10747,7 +10747,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 100 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -10911,7 +10911,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 11 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11075,7 +11075,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 1 uF, 25 V, X7R, 10 %, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11218,7 +11218,7 @@
 				)
 			)
 		)
-		(property "Value" "0.001"
+		(property "Value" "1 mohm"
 			(at 0 4.699 270)
 			(layer "F.Fab")
 			(uuid "bee7e0d7-b524-44f3-8888-49acadfbc280")
@@ -11242,7 +11242,7 @@
 				)
 			)
 		)
-		(property "Description" "Shunt resistor with Kelvin connections"
+		(property "Description" "Shunt 1 mohm, 1 %, 7 W at 70 C, four terminals, 4026"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11598,7 +11598,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11765,7 +11765,7 @@
 				)
 			)
 		)
-		(property "Description" "Push button switch, generic, two pins"
+		(property "Description" "Push button, normally open, 4.2 x 3.2 mm, SMD"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12109,7 +12109,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 6.8 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12273,7 +12273,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 10 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12508,13 +12508,13 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R35"
-			(at 2.7 0 0)
+			(at 2.52 0 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "e0861ea0-d069-47ae-aaed-add19288daca")
 			(effects
 				(font
-					(size 1 1)
+					(size 1 0.85)
 					(thickness 0.15)
 				)
 			)
@@ -12541,7 +12541,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 51 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12705,7 +12705,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12869,7 +12869,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -13033,7 +13033,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 9.1 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -13197,7 +13197,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 1 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -13328,7 +13328,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C19"
-			(at 2.7 0 0)
+			(at 2.6 0 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "2a57f6ad-a49f-4288-8dc5-928e46f1679c")
@@ -13361,7 +13361,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 1 uF, 25 V, X7R, 10 %, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -13525,7 +13525,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 100 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -13787,7 +13787,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 5.1 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14339,7 +14339,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 100 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14503,7 +14503,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 10 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14645,7 +14645,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2"
+		(property "Value" "2.2 ohm"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(uuid "33e5367f-2d37-405e-8b8f-d975dfd47298")
@@ -14667,7 +14667,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 2.2 ohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -14831,7 +14831,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 1 uF, 25 V, X7R, 10 %, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -14995,7 +14995,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -15593,7 +15593,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 100 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15757,7 +15757,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 10 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15921,7 +15921,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 4.7 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16085,7 +16085,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -16315,7 +16315,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R17"
-			(at 2.325 0 0)
+			(at 2.2 0 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "7aba9684-d826-4f13-977a-93521964b8dc")
@@ -16348,7 +16348,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 100 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -16610,7 +16610,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 100 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16774,7 +16774,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16938,7 +16938,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 0.1 uF, 50 V, X7R, 10 %, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17102,7 +17102,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 10 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17266,7 +17266,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 56 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17408,7 +17408,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2"
+		(property "Value" "2.2 ohm"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(uuid "3270c910-c0bb-4ea4-97c3-4a8e4316f280")
@@ -17430,7 +17430,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 2.2 ohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -17979,7 +17979,7 @@
 				)
 			)
 		)
-		(property "Value" "0.2"
+		(property "Value" "0.2 ohm"
 			(at 0 2.63 270)
 			(layer "F.Fab")
 			(uuid "f9d44d77-4770-48a5-9be7-cf935ef7ba0f")
@@ -18001,7 +18001,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Current sense resistor 0.2 ohm, 1 %, 1 W, 2512"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -18167,7 +18167,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Ceramic capacitor 1 uF, 25 V, X7R, 10 %, 0603"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -18309,7 +18309,7 @@
 				)
 			)
 		)
-		(property "Value" "0.002"
+		(property "Value" "2 mohm"
 			(at 0 4.699 270)
 			(layer "F.Fab")
 			(uuid "0a3ccbbe-e227-4ff2-94c1-32c547ce99b1")
@@ -18333,7 +18333,7 @@
 				)
 			)
 		)
-		(property "Description" "Shunt resistor with Kelvin connections"
+		(property "Description" "Shunt 2 mohm, 1 %, 6 W at 70 C, four terminals, 4026"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18585,7 +18585,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 100 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -18749,7 +18749,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 33 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18913,7 +18913,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin header, 1 x 4, 2.54 mm, vertical"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19182,7 +19182,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor 4.7 kohm, 1 %, 0.1 W, thick film, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19450,7 +19450,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, double row, 02x12, top/bottom pin numbering scheme (row 1: 1...pins_per_row, row2: pins_per_row+1 ... num_pins), script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Header, 24 circuits, 2 rows, 4.20 mm, vertical, with pegs, tin, UL 94V-0"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21930,7 +21930,7 @@
 			)
 		)
 	)
-	(gr_text "Rev 1.2  2026-12-22"
+	(gr_text "Rev 1.3  2026-12-22"
 		(at 90.5 106.8 0)
 		(layer "F.SilkS")
 		(uuid "9a78002c-17f1-4f5f-bff0-c7ffd8c7f48f")
@@ -22022,8 +22022,8 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "Rev 1.2  2026-12-22"
-		(at 89.5 73.5 0)
+	(gr_text "Rev 1.3  2026-12-22"
+		(at 89.5 74.5 0)
 		(layer "B.SilkS")
 		(uuid "03c9c856-fafd-470e-b252-278626bcf314")
 		(effects
@@ -22035,7 +22035,7 @@
 		)
 	)
 	(gr_text "Kazmir Fahrier"
-		(at 89.5 76.5 0)
+		(at 89.5 77 0)
 		(layer "B.SilkS")
 		(uuid "56b4bae3-7dd6-4b8f-b0aa-70611272e886")
 		(effects
@@ -22071,7 +22071,7 @@
 		)
 	)
 	(gr_text "ATX 24-PIN INLINE POWER MONITOR"
-		(at 89.5 70 0)
+		(at 89.5 71 0)
 		(layer "B.SilkS")
 		(uuid "a9f7d1a6-ad38-4b23-a8a7-4e37fa4c270d")
 		(effects
@@ -22955,6 +22955,14 @@
 		(uuid "18b1ce90-7cd4-4ae8-ad60-cc4180d7b11a")
 	)
 	(segment
+		(start 123.28 63.9)
+		(end 123.28 63.4)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "/MCU_3V3")
+		(uuid "1c95773b-182a-5d99-977e-f87085c19b6c")
+	)
+	(segment
 		(start 115 80.2)
 		(end 115.2 80)
 		(width 0.25)
@@ -23681,6 +23689,14 @@
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "1cf490bf-69d3-4942-a8f7-d6479c5610cf")
+	)
+	(segment
+		(start 119.58 86.4)
+		(end 119.58 86.15)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "1d52cb63-730f-513e-9bb7-5001d56f8315")
 	)
 	(segment
 		(start 148.675 61.1)
@@ -31268,7 +31284,7 @@
 				(xy 121.908276 63.6495) (xy 121.908268 63.6495) (xy 121.90826 63.6495) (xy 121.367938 63.6495) (xy 121.329374 63.644423)
 				(xy 121.302578 63.637243) (xy 121.235783 63.598679) (xy 121.17465 63.537546) (xy 121.150971 63.506687)
 				(xy 121.140876 63.489202) (xy 121.120994 63.419576) (xy 121.120562 63.406372) (xy 121.123345 63.372437)
-				(xy 121.1255 63.361606) (xy 121.1255 63.238394) (xy 121.115412 63.187679) (xy 121.104062 63.130617)
+				(xy 121.1255 63.361606) (xy 121.1255 63.238394) (xy 121.11789 63.200137) (xy 121.104062 63.130616)
 				(xy 121.101519 63.091817) (xy 121.102489 63.077028) (xy 121.127283 63.003998) (xy 121.185273 62.953146)
 				(xy 121.257601 62.937922) (xy 121.270031 62.938459) (xy 121.305162 62.944236) (xy 121.401442 62.972209)
 				(xy 121.401447 62.97221) (xy 121.436895 62.975) (xy 121.525 62.975) (xy 121.525 62.3) (xy 120.875 62.3)

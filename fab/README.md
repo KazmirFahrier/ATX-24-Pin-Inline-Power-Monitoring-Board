@@ -1,6 +1,6 @@
 # ATX 24-Pin Inline Power Monitoring Board: fabrication and assembly data
 
-Data issue 4, generated on 2026-12-22 with KiCad 10.0.6 from `ATX.kicad_pcb` and `ATX.kicad_sch` in this repository.
+Data issue 5, generated on 2026-12-22 with KiCad 10.0.6 from `ATX.kicad_pcb` and `ATX.kicad_sch` in this repository.
 
 Status: ready to fabricate, not yet built or tested.
 
@@ -15,7 +15,9 @@ On the order form, choose:
 | Layers | 4 |
 | Size | 105 mm x 60 mm (with the module U2 fitted: 105 mm x 66 mm) |
 | Thickness | 1.6 mm |
-| Material | FR-4, Tg 150 |
+| Material | FR-4, Tg 150 C or higher |
+| Delivery | Single boards, no panel |
+| Workmanship | IPC-A-600 class 2 |
 | Copper | **2 oz outer, 2 oz inner**. The default is usually 1 oz outer and 0.5 oz inner: change both |
 | Smallest track and gap | 0.25 mm and 0.20 mm |
 | Hole tolerance, special | **+/-0.05 mm for the 48 plated holes of 1.40 mm and the 4 non-plated holes of 3.00 mm (J1, J2).** Ask the fabricator to confirm it. JLCPCB publishes +/-0.05 mm as its press-fit tolerance for holes of 0.55 to 2.0 mm on multilayer boards with ENIG, which covers the plated ones |
@@ -26,7 +28,11 @@ On the order form, choose:
 | Impedance control | No |
 | Electrical test | 100 % |
 
-If the form has a remark field, write "See ATX-fab-notes.txt in the archive".
+**In the remark field, write:**
+
+> 48 plated holes of 1.40 mm (J1, J2): finished size +/-0.05 mm, press-fit tolerance. 4 non-plated holes of 3.00 mm (J1, J2): +/-0.05 mm. 4 layers with 2 oz copper on all layers: stack-up as in ATX-fab-notes.txt. Please confirm these three points before production. See ATX-fab-notes.txt in the archive.
+
+If they are not confirmed, do not release the order. JLCPCB applies the press-fit tolerance only to holes that are named in the remark, and publishes no stack-up for 2 oz inner copper.
 
 **Assembly.** Send [`ATX-assembly.zip`](ATX-assembly.zip) as well. It holds the BOM, the placement files, the paste layers, the assembly drawing and the assembly notes. J1 to J4 and Q1 are through-hole parts: ask for through-hole assembly, or solder them yourself.
 
@@ -34,7 +40,7 @@ The jumper cable from J2 to the motherboard is not in the BOM. The [main README]
 
 ## Contents
 
-The two folders hold the files of the two archives, unpacked.
+The two folders hold the files of the two archives, unpacked. The assembly archive also holds copies of `ATX-F_Paste.gtp`, `ATX-B_Paste.gbp` and `ATX-Edge_Cuts.gm1`, which are in `fabrication/`.
 
 | Path | Content |
 |---|---|
@@ -44,7 +50,7 @@ The two folders hold the files of the two archives, unpacked.
 | `fabrication/ATX-PTH.drl`, `ATX-NPTH.drl` | Plated and non-plated holes |
 | `fabrication/ATX-drill-report.txt` | Hole counts by size |
 | `fabrication/ATX.d356` | IPC-D-356 netlist for the electrical test |
-| `fabrication/ATX-job.gbrjob` | Gerber job file: layer list and stackup |
+| `fabrication/ATX-job.gbrjob` | Gerber job file: layer list and stackup. It gives the size as 105.1 mm x 60.1 mm, because KiCad adds the width of the outline. The board is 105 mm x 60 mm |
 | `fabrication/ATX-fab-notes.txt` | **Fabrication notes**: requirements, stackup, holes, answers to the usual questions |
 | `fabrication/ATX-fab-drawing.pdf` | The notes and the drill maps as a drawing |
 | `assembly/ATX-bom.csv` | Bill of materials: 35 lines, 77 parts, each with a manufacturer part number |
@@ -83,13 +89,15 @@ The Gerber files are RS-274X in mm. Their attributes are written as comments, so
 
 ## Against a published capability table
 
-The limits are those JLCPCB publishes for multilayer boards with 2 oz copper ([capabilities page](https://jlcpcb.com/capabilities/pcb-capabilities), read on 2026-12-22). Limits without a copper weight on that page are marked (1). The figures of this board come from KiCad's rule checker, those for solder mask and legend from the Gerber files. The smallest gap between different nets was checked in two ways: with a clearance rule of 0.20 mm the checker finds nothing, and the board statistics of KiCad give 0.203 mm as the smallest clearance of a track. KiCad does not check gaps inside one net. Those were searched on the Gerber files with exact geometry, without regard to nets.
+The limits were read from the page of the fabricator on 2026-12-22. They are those JLCPCB publishes for multilayer boards with 2 oz copper ([capabilities page](https://jlcpcb.com/capabilities/pcb-capabilities)). Limits without a copper weight on that page are marked (1). The figures of this board come from KiCad's rule checker, those for solder mask and legend from the Gerber files. The smallest gap between different nets was checked in two ways: with a clearance rule of 0.20 mm the checker finds nothing, and the board statistics of KiCad give 0.203 mm as the smallest clearance of a track. KiCad does not check gaps inside one net. Those were searched on the Gerber files without regard to nets, between separate pieces of copper and in enclosed openings. Notches where a track meets its own pad or via taper to zero. They are inside one net and may be filled by the fabricator.
 
 | Feature | Published limit | This board |
 |---|---|---|
 | Copper weight | 2 oz outer, 2 oz inner available | 2 oz on all layers |
-| Track and gap, 2 oz | 0.15 mm | 0.25 mm track, 0.20 mm gap between different nets |
-| Smallest gap of any kind, also inside one net | 0.15 mm | 0.200 mm on layers 1, 2 and 3, 0.211 mm on layer 4 |
+| Track, 2 oz | 0.15 mm | 0.25 mm |
+| Gap between different nets, 2 oz | 0.15 mm | 0.20 mm |
+| Two tracks of one net side by side (1) | 0.25 mm | met: no two tracks run closer |
+| Gap between two pieces of copper of one net, at pads and filled areas | no limit published | 0.200 mm or more on layers 1, 2 and 3, 0.211 mm or more on layer 4; no enclosed opening narrower than 0.25 mm |
 | Annular ring of plated holes, 2 oz | 0.254 mm | 0.275 mm |
 | Hole size tolerance (1) | +0.13/-0.08 mm for plated holes; +/-0.05 mm for press-fit holes, 0.55 to 2.0 mm | +/-0.05 mm for the 48 pin holes and the 4 peg holes of J1 and J2 (Molex drawing SDA-5566-N\*2\*-\*): **special, to be confirmed.** Standard for all others |
 | Via hole (1) | 0.15 mm | 0.30 mm |
@@ -100,12 +108,14 @@ The limits are those JLCPCB publishes for multilayer boards with 2 oz copper ([c
 | Inner layer, plated component hole to copper (1) | 0.3 mm | 0.47 mm or more |
 | Non-plated hole to copper (1) | 0.2 mm | 0.22 mm |
 | Smallest non-plated hole (1) | 0.5 mm | 0.65 mm |
-| Plated slot (1) | 0.35 mm wide, length at least twice the width | 0.60 mm wide, 1.40 mm and 1.70 mm long |
+| Plated slot (1) | 0.35 mm wide, 0.5 mm in another place of the page, length at least twice the width | 0.60 mm wide, 1.40 mm and 1.70 mm long |
 | Copper to routed edge (1) | 0.2 mm | 0.40 mm |
 | Pad to track, 1 oz figure | 0.1 mm | 0.20 mm |
 | SMD pad to pad (1) | 0.15 mm | 0.20 mm |
+| Solder mask opening to neighbouring track (1) | 0.09 mm | 0.20 mm |
+| Smallest SMD pad (1) | 0.25 mm x 0.25 mm | 0.30 mm wide (J5, U6) |
 | Solder mask web, 2 oz | 0.20 mm | 0.20 mm |
-| Legend to solder mask opening (1) | 0.15 mm | 0.16 mm |
+| Legend to pad (1) | 0.15 mm | 0.158 mm. Measured to the solder mask openings, which are drawn 1:1 with the pads |
 | Legend (1) | lines 0.15 mm, text 1.0 mm high | lines 0.15 mm, text 1.0 mm high |
 
 One item is outside the standard column and has to be confirmed: the hole tolerance of J1 and J2. No other value of the board is beyond a limit of this table. Two are exactly on it: the solder mask web of 0.20 mm between the pads of U6 and J5, and the legend lines of 0.15 mm.
